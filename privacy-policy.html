@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | ToyNova</title>
+  <meta name="description" content="ToyNova privacy policy with details about how your information is collected, protected, and used.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo" onclick="navigateTo('home')">
+        <img src="images/logo.png" alt="ToyNova Logo" class="logo-img">
+      </div>
+      <div class="nav-links">
+        <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home">Home</a>
+        <a href="javascript:void(0)" onclick="navigateTo('shop')" data-page="shop">Shop</a>
+        <div class="nav-cat-dropdown">
+          <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories <i class="fas fa-chevron-down nav-caret"></i></a>
+          <div class="nav-cat-menu">
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Action Figures')">Action Figures</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Educational')">Educational</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Building Sets')">Building Sets</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'STEM Kits')">STEM Kits</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Board Games')">Board Games</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Remote Control')">Remote Control</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Arts & Crafts')">Arts & Crafts</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Outdoor Play')">Outdoor Play</a>
+          </div>
+        </div>
+        <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+        <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+        <a href="javascript:void(0)" onclick="navigateTo('blog')" data-page="blog">Blog</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search">
+          <i class="fas fa-search"></i>
+          <input class="nav-search-input" type="text" placeholder="Search toys..." autocomplete="off">
+          <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+        <button class="nav-icon-btn" onclick="navigateTo('wishlist')" aria-label="Wishlist"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCount">0</span></button>
+        <button class="nav-icon-btn" onclick="navigateTo('cart')" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCount">0</span></button>
+        <div class="nav-auth">
+          <button class="nav-login-btn" onclick="navigateTo('login')">Login</button>
+          <button class="nav-signup-btn" onclick="navigateTo('signup')">Sign Up</button>
+        </div>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-search">
+      <input type="text" placeholder="Search toys...">
+    </div>
+    <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home">Home</a>
+    <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories</a>
+    <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+    <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+    <a href="javascript:void(0)" onclick="navigateTo('blog')" data-page="blog">Blog</a>
+    <div class="mobile-icons">
+      <button class="nav-icon-btn" onclick="navigateTo('wishlist')"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCountMobile">0</span></button>
+      <button class="nav-icon-btn" onclick="navigateTo('cart')"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCountMobile">0</span></button>
+    </div>
+    <div class="mobile-auth">
+      <button class="nav-login-btn" style="flex:1;text-align:center" onclick="navigateTo('login')">Login</button>
+      <button class="nav-signup-btn" style="flex:1;text-align:center" onclick="navigateTo('signup')">Sign Up</button>
+    </div>
+  </div>
+
+  <main class="privacy-policy-page">
+    <section class="privacy-hero" aria-labelledby="privacy-title">
+      <div class="privacy-particles" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="container">
+        <div class="privacy-hero-inner fade-in">
+          <div class="privacy-badge">
+            <i class="fas fa-shield-alt"></i>
+            Privacy & Trust
+          </div>
+          <h1 id="privacy-title">Privacy Policy</h1>
+          <p>Your privacy matters to us. Learn how ToyNova collects, uses, and protects your information while making your shopping experience feel safe and effortless.</p>
+          <nav class="privacy-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" onclick="navigateTo('home'); return false;">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Privacy Policy</span>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy-policy-content" aria-label="Privacy policy overview">
+      <div class="container">
+        <article class="privacy-updated-card fade-in" aria-label="Last updated card">
+          <div class="privacy-updated-icon">
+            <i class="fas fa-lock"></i>
+          </div>
+          <div>
+            <h2>Last Updated</h2>
+            <p>July 2026</p>
+          </div>
+        </article>
+
+        <div class="policy-grid" role="list">
+          <article class="policy-card fade-in" role="listitem">
+            <div class="policy-icon"><i class="fas fa-database"></i></div>
+            <h3>Information We Collect</h3>
+            <p>We collect account, order, device, and preference details to personalize your experience and support secure transactions.</p>
+          </article>
+          <article class="policy-card fade-in" role="listitem">
+            <div class="policy-icon"><i class="fas fa-cogs"></i></div>
+            <h3>How We Use Your Information</h3>
+            <p>Your data helps us process orders, improve recommendations, and provide responsive support across the ToyNova journey.</p>
+          </article>
+          <article class="policy-card fade-in" role="listitem">
+            <div class="policy-icon"><i class="fas fa-cookie-bite"></i></div>
+            <h3>Cookies & Tracking</h3>
+            <p>Cookies and similar technologies help us remember your preferences, optimize performance, and understand how our content performs.</p>
+          </article>
+          <article class="policy-card fade-in" role="listitem">
+            <div class="policy-icon"><i class="fas fa-handshake"></i></div>
+            <h3>Third-Party Services</h3>
+            <p>We may work with trusted payment, shipping, and analytics partners who process data only under strict privacy standards.</p>
+          </article>
+          <article class="policy-card fade-in" role="listitem">
+            <div class="policy-icon"><i class="fas fa-shield-virus"></i></div>
+            <h3>Data Security</h3>
+            <p>Industry-standard safeguards, encryption, and access controls help protect your personal details from unauthorized access.</p>
+          </article>
+          <article class="policy-card fade-in" role="listitem">
+            <div class="policy-icon"><i class="fas fa-child"></i></div>
+            <h3>Children&apos;s Privacy</h3>
+            <p>We do not knowingly collect sensitive information from children without appropriate parental support, consent, or supervision.</p>
+          </article>
+          <article class="policy-card fade-in" role="listitem">
+            <div class="policy-icon"><i class="fas fa-user-check"></i></div>
+            <h3>Your Rights</h3>
+            <p>You may review, update, remove, or request details about your personal information at any time through our support team.</p>
+          </article>
+          <article class="policy-card fade-in" role="listitem">
+            <div class="policy-icon"><i class="fas fa-file-contract"></i></div>
+            <h3>Changes to This Policy</h3>
+            <p>We may revise this policy to reflect product updates or legal requirements and will post the latest version here.</p>
+          </article>
+          <article class="policy-card fade-in" role="listitem">
+            <div class="policy-icon"><i class="fas fa-envelope-open-text"></i></div>
+            <h3>Contact Information</h3>
+            <p>If you have privacy questions or requests, reach out to our dedicated support team for prompt assistance.</p>
+          </article>
+        </div>
+
+        <section class="rights-section fade-in" aria-labelledby="rights-title">
+          <div class="section-heading">
+            <p class="section-label">Your Data Rights</p>
+            <h2 id="rights-title">Manage your information with confidence</h2>
+          </div>
+          <div class="timeline-grid">
+            <div class="timeline-item">
+              <h3>Access Data</h3>
+              <p>Request a copy of the data we store about you.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Update Data</h3>
+              <p>Correct any personal details that are outdated or incomplete.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Delete Data</h3>
+              <p>Ask us to remove your data where permissible by law.</p>
+            </div>
+            <div class="timeline-item">
+              <h3>Request Information</h3>
+              <p>Learn what categories of data we process and why.</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="contact-cta-grid">
+          <article class="contact-card fade-in" aria-labelledby="contact-title">
+            <p class="section-label">Support Center</p>
+            <h2 id="contact-title">Questions About Privacy?</h2>
+            <ul class="contact-list">
+              <li><i class="fas fa-envelope"></i><span>Email: aptechsubhii@gmail.com</span></li>
+              <li><i class="fas fa-phone"></i><span>Phone: 03182963907</span></li>
+            </ul>
+            <div class="privacy-actions">
+              <a class="btn btn-primary" href="contact.html">Contact Us</a>
+              <a class="btn btn-secondary" href="mailto:aptechsubhii@gmail.com">Send Email</a>
+            </div>
+          </article>
+
+          <article class="cta-card fade-in" aria-labelledby="cta-title">
+            <p class="section-label">Trusted Experience</p>
+            <h2 id="cta-title">Your trust is important to us.</h2>
+            <p>We are committed to keeping your shopping experience secure, transparent, and enjoyable from first click to final delivery.</p>
+            <div class="privacy-actions">
+              <a class="btn btn-primary" href="index.html" onclick="navigateTo('home'); return false;">Return to Home</a>
+              <a class="btn btn-secondary" href="contact.html">Contact Support</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo footer-logo">
+            <img src="images/logo.png" alt="ToyNova Logo" width="48" height="48">
+          </div>
+          <p>Discover innovative toys for young minds. We bring you the best educational, creative, and fun toys from premier brands worldwide.</p>
+          <div class="footer-social">
+            <a href="javascript:void(0)" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="javascript:void(0)" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="javascript:void(0)" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="javascript:void(0)" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a onclick="navigateTo('shop')">Featured Toys</a>
+          <a onclick="navigateTo('categories')">Categories</a>
+          <a href="javascript:void(0)">New Arrivals</a>
+          <a href="javascript:void(0)">Best Sellers</a>
+          <a href="javascript:void(0)">Deals & Offers</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a onclick="navigateTo('about')">About Us</a>
+          <a onclick="navigateTo('blog')">Blog</a>
+          <a onclick="navigateTo('contact')">Contact</a>
+          <a href="careers.html">Careers</a>
+          <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="help-center.html">Help Center</a>
+          <a href="shipping.html">Shipping Info</a>
+          <a href="returns-refunds.html">Returns & Refunds</a>
+          <a href="careers.html">Careers</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ToyNova. All rights reserved.</p>
+        <p>Designed with <i class="fas fa-heart footer-heart"></i> for young innovators</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

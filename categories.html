@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+
+  <div id="loader">
+    <div class="loader-teddy">
+      <div class="loader-orbit"></div>
+      <div class="loader-orbit2"></div>
+      <svg class="teddy-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="72" rx="34" ry="32" fill="#7C8CFF"/>
+        <ellipse cx="60" cy="72" rx="28" ry="26" fill="#8B9AFF"/>
+        <circle cx="42" cy="36" r="16" fill="#7C8CFF"/>
+        <circle cx="42" cy="36" r="12" fill="#FFB0C8"/>
+        <circle cx="78" cy="36" r="16" fill="#7C8CFF"/>
+        <circle cx="78" cy="36" r="12" fill="#FFB0C8"/>
+        <circle cx="60" cy="52" r="26" fill="#7C8CFF"/>
+        <circle cx="60" cy="52" r="22" fill="#8B9AFF"/>
+        <ellipse cx="50" cy="48" rx="5" ry="5.5" fill="#1E2444">
+          <animate attributeName="ry" values="5.5;0.5;5.5" dur="3s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="70" cy="48" rx="5" ry="5.5" fill="#1E2444">
+          <animate attributeName="ry" values="5.5;0.5;5.5" dur="3s" repeatCount="indefinite"/>
+        </ellipse>
+        <circle cx="52" cy="46" r="2" fill="#fff" opacity="0.8"/>
+        <circle cx="72" cy="46" r="2" fill="#fff" opacity="0.8"/>
+        <ellipse cx="60" cy="56" rx="4" ry="3" fill="#1E2444"/>
+        <path d="M55 60 Q60 65 65 60" stroke="#1E2444" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="44" cy="58" rx="7" ry="5" fill="#FFB0C8" opacity="0.4"/>
+        <ellipse cx="76" cy="58" rx="7" ry="5" fill="#FFB0C8" opacity="0.4"/>
+        <ellipse cx="38" cy="82" rx="10" ry="8" fill="#7C8CFF" transform="rotate(-20 38 82)"/>
+        <ellipse cx="82" cy="82" rx="10" ry="8" fill="#7C8CFF" transform="rotate(20 82 82)"/>
+        <ellipse cx="46" cy="98" rx="12" ry="8" fill="#7C8CFF"/>
+        <ellipse cx="74" cy="98" rx="12" ry="8" fill="#7C8CFF"/>
+      </svg>
+    </div>
+    <div class="loader-text">Categories</div>
+    <div class="loader-percent" id="loaderPercent">0%</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+  </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <nav id="navbar">
+      <div class="nav-inner">
+        <div class="nav-logo" onclick="navigateTo('home')">
+          <img src="images/logo.png" alt="ToyNova Logo" class="logo-img">
+        </div>
+        <div class="nav-links">
+          <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home">Home</a>
+          <a href="javascript:void(0)" onclick="navigateTo('shop')" data-page="shop">Shop</a>
+         <div class="nav-cat-dropdown">
+        <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:4px"></i></a>
+        <div class="nav-cat-menu">
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Action Figures')">Action Figures</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Educational')">Educational</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Building Sets')">Building Sets</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'STEM Kits')">STEM Kits</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Board Games')">Board Games</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Remote Control')">Remote Control</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Arts & Crafts')">Arts & Crafts</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Outdoor Play')">Outdoor Play</a>
+        </div>
+      </div>
+          <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+          <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+          <a href="javascript:void(0)" onclick="navigateTo('blog')" data-page="blog">Blog</a>
+        </div>
+        <div class="nav-actions">
+          <div class="nav-search">
+            <i class="fas fa-search"></i>
+            <input class="nav-search-input" type="text" placeholder="Search toys..." autocomplete="off">
+            <div class="search-dropdown" id="searchDropdown"></div>
+          </div>
+          <button class="nav-icon-btn" onclick="navigateTo('wishlist')" aria-label="Wishlist"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCount">0</span></button>
+          <button class="nav-icon-btn" onclick="navigateTo('cart')" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCount">0</span></button>
+          <div class="nav-auth">
+            <button class="nav-login-btn" onclick="navigateTo('login')">Login</button>
+            <button class="nav-signup-btn" onclick="navigateTo('signup')">Sign Up</button>
+          </div>
+        </div>
+        <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+      <a href="javascript:void(0)" onclick="navigateTo('shop')">Shop</a>
+      <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories</a>
+      <a href="javascript:void(0)" onclick="navigateTo('about')">About Us</a>
+      <a href="javascript:void(0)" onclick="navigateTo('contact')">Contact</a>
+      <a href="javascript:void(0)" onclick="navigateTo('blog')">Blog</a>
+    </div>
+
+    <main style="padding-top:86px">
+      <div id="page-categories" class="page active">
+  <section class="section categories-hero-section">
+    <div class="container">
+      <div class="categories-hero fade-in">
+        <div class="categories-hero-glow"></div>
+        <div class="hero-particles" aria-hidden="true">
+          <span class="particle" style="--x: 12%; --y: 24%; --delay: 0s"></span>
+          <span class="particle" style="--x: 78%; --y: 18%; --delay: 1.4s"></span>
+          <span class="particle" style="--x: 24%; --y: 72%; --delay: 2s"></span>
+          <span class="particle" style="--x: 86%; --y: 68%; --delay: 3.2s"></span>
+        </div>
+        <div class="categories-hero-copy">
+          <div class="section-label">Discover Categories</div>
+          <h2 class="section-title">Explore the ToyNova universe</h2>
+          <p class="section-subtitle">Browse curated categories, premium brands, and standout toys designed for discovery, creativity, and play.</p>
+          <div class="categories-stats">
+            <div class="stats-pill"><strong>500+</strong><span>Products</span></div>
+            <div class="stats-pill"><strong>10+</strong><span>Brands</span></div>
+            <div class="stats-pill"><strong>8</strong><span>Categories</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-grid">
+        <div class="cat-card fade-in" data-category="Action Figures" onclick="filterByCategory('Action Figures')" role="button" tabindex="0">
+          <div class="cat-icon" style="background:rgba(110,123,255,0.12);color:var(--primary)">ðŸ§¸</div>
+          <h3>Action Figures</h3>
+          <p class="cat-desc">Hero playsets with premium detail and collectible charm.</p>
+          <div class="cat-meta">
+            <span class="cat-count">Loading…</span>
+            <span class="cat-arrow">â†—</span>
+          </div>
+        </div>
+        <div class="cat-card fade-in" data-category="Educational" onclick="filterByCategory('Educational')" role="button" tabindex="0">
+          <div class="cat-icon" style="background:rgba(0,217,255,0.12);color:var(--secondary)">ðŸ§ </div>
+          <h3>Educational</h3>
+          <p class="cat-desc">Learning-first toys that make curiosity feel exciting.</p>
+          <div class="cat-meta">
+            <span class="cat-count">Loading…</span>
+            <span class="cat-arrow">â†—</span>
+          </div>
+        </div>
+        <div class="cat-card fade-in" data-category="Building Sets" onclick="filterByCategory('Building Sets')" role="button" tabindex="0">
+          <div class="cat-icon" style="background:rgba(168,85,247,0.12);color:var(--accent)">ðŸ§±</div>
+          <h3>Building Sets</h3>
+          <p class="cat-desc">Creative structures and imaginative worlds to construct.</p>
+          <div class="cat-meta">
+            <span class="cat-count">Loading…</span>
+            <span class="cat-arrow">â†—</span>
+          </div>
+        </div>
+        <div class="cat-card fade-in" data-category="STEM Kits" onclick="filterByCategory('STEM Kits')" role="button" tabindex="0">
+          <div class="cat-icon" style="background:rgba(16,185,129,0.12);color:var(--success)">ðŸ”¬</div>
+          <h3>STEM Kits</h3>
+          <p class="cat-desc">Hands-on experiments that turn ideas into discovery.</p>
+          <div class="cat-meta">
+            <span class="cat-count">Loading…</span>
+            <span class="cat-arrow">â†—</span>
+          </div>
+        </div>
+        <div class="cat-card fade-in" data-category="Board Games" onclick="filterByCategory('Board Games')" role="button" tabindex="0">
+          <div class="cat-icon" style="background:rgba(245,158,11,0.12);color:var(--warning)">ðŸŽ²</div>
+          <h3>Board Games</h3>
+          <p class="cat-desc">Family-friendly challenge cards and clever strategy play.</p>
+          <div class="cat-meta">
+            <span class="cat-count">Loading…</span>
+            <span class="cat-arrow">â†—</span>
+          </div>
+        </div>
+        <div class="cat-card fade-in" data-category="Remote Control" onclick="filterByCategory('Remote Control')" role="button" tabindex="0">
+          <div class="cat-icon" style="background:rgba(239,68,68,0.12);color:var(--danger)">ðŸŽ®</div>
+          <h3>Remote Control</h3>
+          <p class="cat-desc">Fast-moving adventures for action-packed outdoor fun.</p>
+          <div class="cat-meta">
+            <span class="cat-count">Loading…</span>
+            <span class="cat-arrow">â†—</span>
+          </div>
+        </div>
+        <div class="cat-card fade-in" data-category="Arts & Crafts" onclick="filterByCategory('Arts & Crafts')" role="button" tabindex="0">
+          <div class="cat-icon" style="background:rgba(236,72,153,0.12);color:#EC4899">ðŸŽ¨</div>
+          <h3>Arts & Crafts</h3>
+          <p class="cat-desc">Creative kits for color, texture, and imagination.</p>
+          <div class="cat-meta">
+            <span class="cat-count">Loading…</span>
+            <span class="cat-arrow">â†—</span>
+          </div>
+        </div>
+        <div class="cat-card fade-in" data-category="Outdoor Play" onclick="filterByCategory('Outdoor Play')" role="button" tabindex="0">
+          <div class="cat-icon" style="background:rgba(34,197,94,0.12);color:#22C55E">âš½</div>
+          <h3>Outdoor Play</h3>
+          <p class="cat-desc">Adventure-ready play sets for movement and exploration.</p>
+          <div class="cat-meta">
+            <span class="cat-count">Loading…</span>
+            <span class="cat-arrow">â†—</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="section categories-products-section">
+        <div class="container" style="padding:0">
+          <div class="matching-products-header fade-in">
+            <div class="matching-products-copy">
+              <div class="section-label">Matching Products</div>
+              <h3 id="categoryProductsTitle" class="section-title products-title">Showing All Products</h3>
+            </div>
+            <div class="matching-products-actions">
+              <button class="btn btn-secondary" type="button" onclick="clearCategoryFilters()">Clear Filters</button>
+              <div id="categoryProductsCount" class="products-count-pill">Loading…</div>
+            </div>
+          </div>
+          <p id="categoryProductsSubtitle" class="section-subtitle products-subtitle">Choose a category or brand above to see matching toys.</p>
+          <div class="featured-grid" id="categoriesProductsGrid"></div>
+        </div>
+      </section>
+      
+      <div class="brands-section fade-in">
+        <div class="text-center" style="text-align:center;margin-bottom:36px">
+          <div class="section-label">Shop By Premier Brands</div>
+          <h2 class="section-title">Trusted by Parents Worldwide</h2>
+        </div>
+        <div class="brands-grid">
+          <button class="brand-item" type="button" data-brand="LEGO" onclick="filterByBrand('LEGO')">
+            <span class="brand-mark">L</span>
+            <span class="brand-copy"><strong>LEGO</strong><small>Loading…</small></span>
+            <span class="brand-arrow">â†—</span>
+          </button>
+          <button class="brand-item" type="button" data-brand="Hasbro" onclick="filterByBrand('Hasbro')">
+            <span class="brand-mark">H</span>
+            <span class="brand-copy"><strong>Hasbro</strong><small>Loading…</small></span>
+            <span class="brand-arrow">â†—</span>
+          </button>
+          <button class="brand-item" type="button" data-brand="Mattel" onclick="filterByBrand('Mattel')">
+            <span class="brand-mark">M</span>
+            <span class="brand-copy"><strong>Mattel</strong><small>Loading…</small></span>
+            <span class="brand-arrow">â†—</span>
+          </button>
+          <button class="brand-item" type="button" data-brand="Fisher-Price" onclick="filterByBrand('Fisher-Price')">
+            <span class="brand-mark">F</span>
+            <span class="brand-copy"><strong>Fisher-Price</strong><small>Loading…</small></span>
+            <span class="brand-arrow">â†—</span>
+          </button>
+          <button class="brand-item" type="button" data-brand="Nerf" onclick="filterByBrand('Nerf')">
+            <span class="brand-mark">N</span>
+            <span class="brand-copy"><strong>Nerf</strong><small>Loading…</small></span>
+            <span class="brand-arrow">â†—</span>
+          </button>
+          <button class="brand-item" type="button" data-brand="Hot Wheels" onclick="filterByBrand('Hot Wheels')">
+            <span class="brand-mark">W</span>
+            <span class="brand-copy"><strong>Hot Wheels</strong><small>Loading…</small></span>
+            <span class="brand-arrow">â†—</span>
+          </button>
+          <button class="brand-item" type="button" data-brand="Barbie" onclick="filterByBrand('Barbie')">
+            <span class="brand-mark">B</span>
+            <span class="brand-copy"><strong>Barbie</strong><small>Loading…</small></span>
+            <span class="brand-arrow">â†—</span>
+          </button>
+          <button class="brand-item" type="button" data-brand="Playmobil" onclick="filterByBrand('Playmobil')">
+            <span class="brand-mark">P</span>
+            <span class="brand-copy"><strong>Playmobil</strong><small>Loading…</small></span>
+            <span class="brand-arrow">â†—</span>
+          </button>
+          <button class="brand-item" type="button" data-brand="Ravensburger" onclick="filterByBrand('Ravensburger')">
+            <span class="brand-mark">R</span>
+            <span class="brand-copy"><strong>Ravensburger</strong><small>Loading…</small></span>
+            <span class="brand-arrow">â†—</span>
+          </button>
+          <button class="brand-item" type="button" data-brand="Melissa & Doug" onclick="filterByBrand('Melissa & Doug')">
+            <span class="brand-mark">M</span>
+            <span class="brand-copy"><strong>Melissa &amp; Doug</strong><small>Loading…</small></span>
+            <span class="brand-arrow">â†—</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+      </div>
+    </main>
+
+    <footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0">
+          <img src="images/logo.png" alt="ToyNova Logo" width="48" height="48">
+        </div>
+        <p>Discover innovative toys for young minds. We bring you the best educational, creative, and fun toys from premier brands worldwide.</p>
+        <div class="footer-social">
+          <a href="javascript:void(0)" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="javascript:void(0)" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="javascript:void(0)" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="javascript:void(0)" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a onclick="navigateTo('shop')">Featured Toys</a>
+        <a onclick="navigateTo('categories')">Categories</a>
+        <a href="javascript:void(0)">New Arrivals</a>
+        <a href="javascript:void(0)">Best Sellers</a>
+        <a href="javascript:void(0)">Deals & Offers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a onclick="navigateTo('about')">About Us</a>
+        <a onclick="navigateTo('blog')">Blog</a>
+        <a onclick="navigateTo('contact')">Contact</a>
+        <a href="careers.html">Careers</a>
+        <a href="press.html">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="help-center.html">Help Center</a>
+        <a href="shipping.html">Shipping Info</a>
+        <a href="returns-refunds.html">Returns & Refunds</a>
+        <a href="careers.html">Careers</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ToyNova. All rights reserved.</p>
+      <p>Designed with <i class="fas fa-heart" style="color:var(--accent)"></i> for young innovators</p>
+    </div>
+  </div>
+</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Returns & Refund Policy | ToyNova</title>
+  <meta name="description" content="ToyNova returns and refund policy, eligibility, process timeline, and support details for a confident shopping experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <canvas id="starCanvas"></canvas>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo" onclick="navigateTo('home')">
+        <img src="images/logo.png" alt="ToyNova Logo" class="logo-img">
+      </div>
+      <div class="nav-links">
+        <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home">Home</a>
+        <a href="javascript:void(0)" onclick="navigateTo('shop')" data-page="shop">Shop</a>
+        <div class="nav-cat-dropdown">
+          <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories <i class="fas fa-chevron-down nav-caret"></i></a>
+          <div class="nav-cat-menu">
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Action Figures')">Action Figures</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Educational')">Educational</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Building Sets')">Building Sets</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'STEM Kits')">STEM Kits</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Board Games')">Board Games</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Remote Control')">Remote Control</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Arts & Crafts')">Arts & Crafts</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Outdoor Play')">Outdoor Play</a>
+          </div>
+        </div>
+        <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+        <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+        <a href="javascript:void(0)" onclick="navigateTo('blog')" data-page="blog">Blog</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search">
+          <i class="fas fa-search"></i>
+          <input class="nav-search-input" type="text" placeholder="Search toys..." autocomplete="off">
+          <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+        <button class="nav-icon-btn" onclick="navigateTo('wishlist')" aria-label="Wishlist"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCount">0</span></button>
+        <button class="nav-icon-btn" onclick="navigateTo('cart')" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCount">0</span></button>
+        <div class="nav-auth">
+          <button class="nav-login-btn" onclick="navigateTo('login')">Login</button>
+          <button class="nav-signup-btn" onclick="navigateTo('signup')">Sign Up</button>
+        </div>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-search">
+      <input type="text" placeholder="Search toys...">
+    </div>
+    <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home">Home</a>
+    <a href="javascript:void(0)" onclick="navigateTo('shop')" data-page="shop">Shop</a>
+    <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories</a>
+    <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+    <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+    <a href="javascript:void(0)" onclick="javascript:void(0)" data-page="blog">Blog</a>
+    <div class="mobile-icons">
+      <button class="nav-icon-btn" onclick="navigateTo('wishlist')"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCountMobile">0</span></button>
+      <button class="nav-icon-btn" onclick="navigateTo('cart')"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCountMobile">0</span></button>
+    </div>
+    <div class="mobile-auth">
+      <button class="nav-login-btn" onclick="navigateTo('login')">Login</button>
+      <button class="nav-signup-btn" onclick="navigateTo('signup')">Sign Up</button>
+    </div>
+  </div>
+
+  <div class="reading-progress" aria-hidden="true">
+    <span id="readingProgressBar"></span>
+  </div>
+  <a class="back-to-top" id="backToTop" href="#top" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <main class="returns-page">
+    <section class="returns-hero" aria-labelledby="returns-title">
+      <div class="returns-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="container">
+        <div class="returns-hero-inner reveal fade-in">
+          <div class="returns-badge">
+            <i class="fas fa-box-open"></i>
+            Returns & Refund Policy
+          </div>
+          <div class="returns-meta-row">
+            <span class="reading-time-badge"><i class="far fa-clock"></i> 5 min read</span>
+            <span class="status-pill"><i class="fas fa-circle"></i> Friendly support</span>
+          </div>
+          <h1 id="returns-title">Returns & Refund Policy</h1>
+          <p>We want every ToyNova customer to shop with confidence. Learn how returns and refunds work for every order.</p>
+          <nav class="privacy-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Returns & Refund Policy</span>
+          </nav>
+          <div class="returns-hero-actions">
+            <a class="btn btn-primary" href="#process">View Return Process</a>
+            <a class="btn btn-secondary" href="#faq">Read FAQs</a>
+            <button class="btn btn-secondary print-btn" type="button">Print Policy</button>
+            <a class="btn btn-secondary" href="returns-refunds.html" download="returns-refunds-policy.html">Download Policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="returns-content" aria-label="Returns and refunds overview">
+      <div class="container">
+        <div class="returns-overview-grid reveal fade-in">
+          <div class="toc-card">
+            <p class="section-label">Quick Navigation</p>
+            <h2>Jump to a section</h2>
+            <ul>
+              <li><a href="#eligibility">Eligibility</a></li>
+              <li><a href="#process">Return Process</a></li>
+              <li><a href="#refunds">Refund Details</a></li>
+              <li><a href="#window">Return Window</a></li>
+              <li><a href="#faq">FAQs</a></li>
+              <li><a href="#support">Need Help?</a></li>
+            </ul>
+          </div>
+          <div class="returns-summary-card">
+            <p class="section-label">Customer Confidence</p>
+            <h2>Simple, secure, and transparent return support</h2>
+            <p>We are committed to making every return experience easy, fair, and handled with care from request to refund.</p>
+            <div class="returns-summary-pill-row">
+              <span class="summary-pill">Quick Review</span>
+              <span class="summary-pill">Secure Refunds</span>
+              <span class="summary-pill">Friendly Support</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="section-shell reveal fade-in" id="eligibility" aria-labelledby="eligibility-title">
+          <div class="section-heading">
+            <p class="section-label">Return Eligibility</p>
+            <h2 id="eligibility-title">When your return qualifies</h2>
+          </div>
+          <div class="eligibility-grid">
+            <div class="eligibility-card">
+              <h3>Eligible for Return</h3>
+              <ul>
+                <li><i class="fas fa-check"></i> Product damaged during delivery</li>
+                <li><i class="fas fa-check"></i> Wrong product received</li>
+                <li><i class="fas fa-check"></i> Missing item</li>
+                <li><i class="fas fa-check"></i> Manufacturing defect</li>
+              </ul>
+            </div>
+            <div class="eligibility-card not-eligible">
+              <h3>Not Eligible</h3>
+              <ul>
+                <li><i class="fas fa-times"></i> Used products</li>
+                <li><i class="fas fa-times"></i> Missing original packaging</li>
+                <li><i class="fas fa-times"></i> Customer-caused damage</li>
+                <li><i class="fas fa-times"></i> Return requested after policy period</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" id="process" aria-labelledby="process-title">
+          <div class="section-heading">
+            <p class="section-label">Return Process</p>
+            <h2 id="process-title">How a return moves from request to completion</h2>
+          </div>
+          <div class="returns-timeline">
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-paper-plane"></i></div>
+              <h3>Submit Return Request</h3>
+              <p>Start your request through support or the contact form.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-check-double"></i></div>
+              <h3>Return Approved</h3>
+              <p>We review and confirm eligibility for the request.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-truck"></i></div>
+              <h3>Package Pickup / Customer Ships Item</h3>
+              <p>We arrange pickup or guide you to send the item back.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-search"></i></div>
+              <h3>Quality Inspection</h3>
+              <p>The item is reviewed to confirm return conditions.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-money-bill-wave"></i></div>
+              <h3>Refund Processed</h3>
+              <p>Once approved, the refund enters the processing stage.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-gift"></i></div>
+              <h3>Refund Completed</h3>
+              <p>Your refund is finalized and sent back through the original method.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" id="refunds" aria-labelledby="refunds-title">
+          <div class="section-heading">
+            <p class="section-label">Refund Information</p>
+            <h2 id="refunds-title">How refunds are handled</h2>
+          </div>
+          <div class="refund-grid">
+            <article class="refund-card">
+              <div class="shipping-card-icon"><i class="fas fa-clock"></i></div>
+              <h3>Processing Time</h3>
+              <p>3–7 Business Days</p>
+            </article>
+            <article class="refund-card">
+              <div class="shipping-card-icon"><i class="fas fa-credit-card"></i></div>
+              <h3>Refund Method</h3>
+              <p>Original Payment Method</p>
+            </article>
+            <article class="refund-card">
+              <div class="shipping-card-icon"><i class="fas fa-clipboard-check"></i></div>
+              <h3>Inspection</h3>
+              <p>Required Before Refund</p>
+            </article>
+            <article class="refund-card">
+              <div class="shipping-card-icon"><i class="fas fa-headset"></i></div>
+              <h3>Support</h3>
+              <p>Monday – Friday<br>9:00 AM – 6:00 PM</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" id="window" aria-labelledby="window-title">
+          <div class="section-heading">
+            <p class="section-label">Return Window</p>
+            <h2 id="window-title">Important timing details</h2>
+          </div>
+          <div class="window-grid">
+            <div class="window-card">
+              <h3>Return Request</h3>
+              <p>Within 7 Days</p>
+            </div>
+            <div class="window-card">
+              <h3>Refund Processing</h3>
+              <p>3–7 Days</p>
+            </div>
+            <div class="window-card">
+              <h3>Replacement</h3>
+              <p>Subject to Stock Availability</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" id="faq" aria-labelledby="faq-title">
+          <div class="section-heading">
+            <p class="section-label">Frequently Asked Questions</p>
+            <h2 id="faq-title">Answers to common return questions</h2>
+          </div>
+          <div class="faq-stack">
+            <details class="faq-item returns-faq-item" open>
+              <summary>How do I request a return?</summary>
+              <p>Contact our support team with your order number and the reason for your return. We will guide you through the steps.</p>
+            </details>
+            <details class="faq-item returns-faq-item">
+              <summary>When will I receive my refund?</summary>
+              <p>Refunds are usually processed within 3–7 business days after the inspection is complete.</p>
+            </details>
+            <details class="faq-item returns-faq-item">
+              <summary>Can I exchange my product?</summary>
+              <p>Exchanges depend on stock availability and the condition of the item. Contact support for alternatives.</p>
+            </details>
+            <details class="faq-item returns-faq-item">
+              <summary>Who pays return shipping?</summary>
+              <p>For damaged, wrong, or missing items, ToyNova covers return shipping. Other cases may be the buyer’s responsibility.</p>
+            </details>
+            <details class="faq-item returns-faq-item">
+              <summary>What if I receive a damaged toy?</summary>
+              <p>Please report it immediately and share photos so we can assist with a replacement or refund.</p>
+            </details>
+            <details class="faq-item returns-faq-item">
+              <summary>Can I cancel my order after shipping?</summary>
+              <p>Cancellation is only possible before the parcel is dispatched. Once shipped, the order will follow the return process.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" aria-labelledby="form-title">
+          <div class="section-heading">
+            <p class="section-label">Return Request Form</p>
+            <h2 id="form-title">Send us your return request</h2>
+          </div>
+          <form class="returns-form" id="returnForm" novalidate>
+            <div class="form-row">
+              <label>
+                <span>Order Number</span>
+                <input type="text" name="orderNumber" placeholder="Enter your order number" required>
+              </label>
+              <label>
+                <span>Full Name</span>
+                <input type="text" name="fullName" placeholder="Your full name" required>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="Enter the email address" required>
+              </label>
+              <label>
+                <span>Reason for Return</span>
+                <input type="text" name="reason" placeholder="Damaged / Wrong item / Other" required>
+              </label>
+            </div>
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="5" placeholder="Tell us more about your request"></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Submit Request</button>
+              <button class="btn btn-secondary" type="reset">Reset Form</button>
+            </div>
+            <p class="form-success" id="formSuccess" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="section-shell reveal fade-in" id="support" aria-labelledby="support-title">
+          <div class="support-cta-card">
+            <div>
+              <p class="section-label">Need Help?</p>
+              <h2 id="support-title">We are ready to assist you</h2>
+              <p>Need help with a return, refund, or exchange? Our support team is available to guide you through every step.</p>
+              <div class="support-avail-badge"><i class="fas fa-circle"></i> Usually replies within 24 Hours</div>
+            </div>
+            <div class="support-actions">
+              <a class="btn btn-primary" href="contact.html">Contact Us</a>
+              <a class="btn btn-secondary" href="mailto:aptechsubhii@gmail.com">Send Email</a>
+              <a class="btn btn-secondary" href="tel:+923182963907">Call Now</a>
+              <a class="btn btn-secondary" href="https://wa.me/923182963907" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            </div>
+            <div class="support-contact-list">
+              <p><i class="fas fa-envelope"></i> aptechsubhii@gmail.com</p>
+              <p><i class="fas fa-phone"></i> 03182963907</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" aria-labelledby="promise-title">
+          <div class="section-heading">
+            <p class="section-label">Customer Promise</p>
+            <h2 id="promise-title">Your satisfaction comes first</h2>
+          </div>
+          <div class="promise-grid">
+            <article class="promise-card returns-promise-card">
+              <div class="shipping-card-icon"><i class="fas fa-smile"></i></div>
+              <h3>Customer Satisfaction</h3>
+              <p>We work hard to leave every customer feeling supported.</p>
+            </article>
+            <article class="promise-card returns-promise-card">
+              <div class="shipping-card-icon"><i class="fas fa-shield-alt"></i></div>
+              <h3>Secure Refunds</h3>
+              <p>Your refund is handled carefully through verified steps.</p>
+            </article>
+            <article class="promise-card returns-promise-card">
+              <div class="shipping-card-icon"><i class="fas fa-hands-helping"></i></div>
+              <h3>Trusted Support</h3>
+              <p>Friendly and responsive help whenever you need it.</p>
+            </article>
+            <article class="promise-card returns-promise-card">
+              <div class="shipping-card-icon"><i class="fas fa-bolt"></i></div>
+              <h3>Fast Resolution</h3>
+              <p>We aim for quick updates and clear next steps.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" aria-labelledby="cta-title">
+          <div class="returns-cta-card">
+            <p class="section-label">Thank You</p>
+            <h2 id="cta-title">Thank You For Shopping With ToyNova</h2>
+            <p>Your satisfaction is our highest priority. We are always here to help make your experience smooth and enjoyable.</p>
+            <div class="privacy-actions">
+              <a class="btn btn-primary" href="shop.html">Browse Toys</a>
+              <a class="btn btn-secondary" href="index.html">Return Home</a>
+              <a class="btn btn-secondary" href="contact.html">Contact Support</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo footer-logo">
+            <img src="images/logo.png" alt="ToyNova Logo" width="48" height="48">
+          </div>
+          <p>Discover innovative toys for young minds. We bring you the best educational, creative, and fun toys from premier brands worldwide.</p>
+          <div class="footer-social">
+            <a href="javascript:void(0)" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="javascript:void(0)" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="javascript:void(0)" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="javascript:void(0)" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a onclick="navigateTo('shop')">Featured Toys</a>
+          <a onclick="navigateTo('categories')">Categories</a>
+          <a href="javascript:void(0)">New Arrivals</a>
+          <a href="javascript:void(0)">Best Sellers</a>
+          <a href="javascript:void(0)">Deals & Offers</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a onclick="navigateTo('about')">About Us</a>
+          <a onclick="navigateTo('blog')">Blog</a>
+          <a onclick="navigateTo('contact')">Contact</a>
+          <a href="careers.html">Careers</a>
+          <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="help-center.html">Help Center</a>
+          <a href="shipping.html">Shipping Info</a>
+          <a href="returns-refunds.html">Returns & Refunds</a>
+          <a href="careers.html">Careers</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ToyNova. All rights reserved.</p>
+        <p>Designed with <i class="fas fa-heart footer-heart"></i> for young innovators</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="returns-refunds.js"></script>
+</body>
+</html>

@@ -1,0 +1,1142 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToyNova â€” Unlock The Galaxy Of Play</title>
+<meta name="description" content="ToyNova - A futuristic toy marketplace and learning platform. Discover innovative toys, building sets, STEM kits, and premier brands for young minds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+<!-- ===== STAR CANVAS ===== -->
+<canvas id="starCanvas"></canvas>
+
+<!-- ===== LOADER ===== -->
+<div id="loader">
+  <div class="loader-teddy">
+    <div class="loader-orbit"></div>
+    <div class="loader-orbit2"></div>
+    <svg class="teddy-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="72" rx="34" ry="32" fill="#7C8CFF"/>
+      <ellipse cx="60" cy="72" rx="28" ry="26" fill="#8B9AFF"/>
+      <circle cx="42" cy="36" r="16" fill="#7C8CFF"/>
+      <circle cx="42" cy="36" r="12" fill="#FFB0C8"/>
+      <circle cx="78" cy="36" r="16" fill="#7C8CFF"/>
+      <circle cx="78" cy="36" r="12" fill="#FFB0C8"/>
+      <circle cx="60" cy="52" r="26" fill="#7C8CFF"/>
+      <circle cx="60" cy="52" r="22" fill="#8B9AFF"/>
+      <ellipse cx="50" cy="48" rx="5" ry="5.5" fill="#1E2444">
+        <animate attributeName="ry" values="5.5;0.5;5.5" dur="3s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="70" cy="48" rx="5" ry="5.5" fill="#1E2444">
+        <animate attributeName="ry" values="5.5;0.5;5.5" dur="3s" repeatCount="indefinite"/>
+      </ellipse>
+      <circle cx="52" cy="46" r="2" fill="#fff" opacity="0.8"/>
+      <circle cx="72" cy="46" r="2" fill="#fff" opacity="0.8"/>
+      <ellipse cx="60" cy="56" rx="4" ry="3" fill="#1E2444"/>
+      <path d="M55 60 Q60 65 65 60" stroke="#1E2444" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="44" cy="58" rx="7" ry="5" fill="#FFB0C8" opacity="0.4"/>
+      <ellipse cx="76" cy="58" rx="7" ry="5" fill="#FFB0C8" opacity="0.4"/>
+      <ellipse cx="38" cy="82" rx="10" ry="8" fill="#7C8CFF" transform="rotate(-20 38 82)"/>
+      <ellipse cx="82" cy="82" rx="10" ry="8" fill="#7C8CFF" transform="rotate(20 82 82)"/>
+      <ellipse cx="46" cy="98" rx="12" ry="8" fill="#7C8CFF"/>
+      <ellipse cx="74" cy="98" rx="12" ry="8" fill="#7C8CFF"/>
+    </svg>
+  </div>
+  <div class="loader-text">WELCOME TO TOYNOVA</div>
+  <div class="loader-percent" id="loaderPercent">0%</div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+</div>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="navigateTo('home')">
+      <img src="images/logo.png" alt="ToyNova Logo" class="logo-img">
+      
+    </div>
+    <div class="nav-links">
+      <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home">Home</a>
+      <a href="javascript:void(0)" onclick="navigateTo('shop')" data-page="shop">Shop</a>
+      <div class="nav-cat-dropdown">
+        <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:4px"></i></a>
+        <div class="nav-cat-menu">
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Action Figures')">Action Figures</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Educational')">Educational</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Building Sets')">Building Sets</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'STEM Kits')">STEM Kits</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Board Games')">Board Games</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Remote Control')">Remote Control</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Arts & Crafts')">Arts & Crafts</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories', 'Outdoor Play')">Outdoor Play</a>
+        </div>
+      </div>
+      <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+      <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+      <a href="javascript:void(0)" onclick="navigateTo('blog')" data-page="blog">Blog</a>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input class="nav-search-input" type="text" placeholder="Search toys..." autocomplete="off">
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+      <button class="nav-icon-btn" onclick="navigateTo('wishlist')" aria-label="Wishlist"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCount">0</span></button>
+      <button class="nav-icon-btn" onclick="navigateTo('cart')" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCount">0</span></button>
+      <div class="nav-auth">
+        <button class="nav-login-btn" onclick="navigateTo('login')">Login</button>
+        <button class="nav-signup-btn" onclick="navigateTo('signup')">Sign Up</button>
+      </div>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-search">
+    <input type="text" placeholder="Search toys...">
+  </div>
+  <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home">Home</a>
+  <!-- <a href="javascript:void(0)" onclick="navigateTo('shop')" data-page="shop">Shop</a> -->
+  <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories</a>
+  <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+  <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+  <a href="javascript:void(0)" onclick="navigateTo('blog')" data-page="blog">Blog</a>
+  <div class="mobile-icons">
+    <button class="nav-icon-btn" onclick="navigateTo('wishlist')"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCountMobile">0</span></button>
+    <button class="nav-icon-btn" onclick="navigateTo('cart')"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCountMobile">0</span></button>
+  </div>
+  <div class="mobile-auth">
+    <button class="nav-login-btn" style="flex:1;text-align:center" onclick="navigateTo('login')">Login</button>
+    <button class="nav-signup-btn" style="flex:1;text-align:center" onclick="navigateTo('signup')">Sign Up</button>
+  </div>
+</div>
+
+<!-- ==========================================
+     PAGES CONTAINER
+     ========================================== -->
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <!-- Animated Background Elements -->
+    <div class="hero-bg-orb o1"></div>
+    <div class="hero-bg-orb o2"></div>
+    <div class="hero-bg-orb o3"></div>
+    
+    <!-- Floating Particles -->
+    <div class="hero-particles">
+      <div class="particle" style="--x:20%;--y:30%;--delay:0s"></div>
+      <div class="particle" style="--x:80%;--y:20%;--delay:1s"></div>
+      <div class="particle" style="--x:30%;--y:70%;--delay:2s"></div>
+      <div class="particle" style="--x:85%;--y:80%;--delay:1.5s"></div>
+      <div class="particle" style="--x:50%;--y:40%;--delay:0.5s"></div>
+    </div>
+
+    <!-- Light Rays -->
+    <div class="hero-light-rays">
+      <div class="light-ray" style="--delay:0s"></div>
+      <div class="light-ray" style="--delay:1s"></div>
+      <div class="light-ray" style="--delay:2s"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-layout">
+        <!-- Left Content -->
+        <div class="hero-content">
+          <div class="hero-badge hero-badge-animated">
+            <span class="badge-pulse"></span>
+            <i class="fas fa-rocket"></i> Welcome to the Galaxy of Play
+          </div>
+          
+          <h1 class="hero-title hero-title-animated">
+            Discover the<br><span class="highlight-gradient">Future of Play</span>
+          </h1>
+          
+          <p class="hero-subtitle hero-subtitle-animated">
+            Explore premium toys, educational games and exciting collections for every age
+          </p>
+          
+          <div class="hero-btns hero-btns-animated">
+            <button class="btn btn-primary btn-lg btn-glow" onclick="navigateTo('shop')">
+              <span>Shop Now</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-secondary btn-lg" onclick="navigateTo('categories')">
+              <span>Explore Collection</span>
+            </button>
+          </div>
+          
+          <!-- Trust Badges -->
+          <div class="hero-trust-section hero-trust-animated">
+            <div class="trust-badge">
+              <i class="fas fa-check-circle"></i>
+              <span>Trusted by Parents</span>
+            </div>
+            <div class="trust-badge">
+              <i class="fas fa-shipping-fast"></i>
+              <span>Fast Delivery</span>
+            </div>
+            <div class="trust-badge">
+              <i class="fas fa-shield-alt"></i>
+              <span>Safe & Secure</span>
+            </div>
+          </div>
+          
+          <!-- Rating Display -->
+          <div class="hero-rating-display hero-rating-animated">
+            <div class="rating-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <span class="rating-text">
+              <strong id="heroRatingNum">4.8</strong> from <strong>15,000+</strong> happy customers
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Visual Content -->
+        <div class="hero-visual hero-visual-animated">
+          <div class="hero-mascot-container">
+            <!-- Glow Effect -->
+            <div class="hero-mascot-glow hero-glow-large"></div>
+            
+            <!-- Floating Background Circles -->
+            <div class="hero-glow-circle circle-1"></div>
+            <div class="hero-glow-circle circle-2"></div>
+            <div class="hero-glow-circle circle-3"></div>
+            
+            <!-- Main Teddy -->
+            <svg class="hero-teddy-large" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Shadow -->
+              <ellipse cx="120" cy="265" rx="50" ry="10" fill="#000000" opacity="0.3"/>
+              
+              <!-- Body Back -->
+              <ellipse cx="120" cy="160" rx="65" ry="60" fill="#8B9AFF"/>
+              <ellipse cx="120" cy="160" rx="55" ry="50" fill="#A5B0FF"/>
+              
+              <!-- Feet -->
+              <ellipse cx="90" cy="210" rx="22" ry="15" fill="#8B9AFF"/>
+              <ellipse cx="150" cy="210" rx="22" ry="15" fill="#8B9AFF"/>
+              <ellipse cx="90" cy="208" rx="18" ry="11" fill="#FFB0C8"/>
+              <ellipse cx="150" cy="208" rx="18" ry="11" fill="#FFB0C8"/>
+              
+              <!-- Arms -->
+              <ellipse cx="65" cy="140" rx="18" ry="28" fill="#8B9AFF" transform="rotate(-20 65 140)"/>
+              <ellipse cx="175" cy="140" rx="18" ry="28" fill="#8B9AFF" transform="rotate(20 175 140)"/>
+              
+              <!-- Belly -->
+              <ellipse cx="120" cy="170" rx="40" ry="35" fill="#FFFFFF" opacity="0.15"/>
+              
+              <!-- Head -->
+              <circle cx="120" cy="90" r="55" fill="#8B9AFF"/>
+              <circle cx="120" cy="90" r="48" fill="#A5B0FF"/>
+              
+              <!-- Ears -->
+              <circle cx="75" cy="50" r="22" fill="#8B9AFF"/>
+              <circle cx="75" cy="50" r="16" fill="#FFB0C8"/>
+              <circle cx="165" cy="50" r="22" fill="#8B9AFF"/>
+              <circle cx="165" cy="50" r="16" fill="#FFB0C8"/>
+              
+              <!-- Helmet Ring -->
+              <path d="M60 90 A60 60 0 0 1 180 90" stroke="#00D9FF" stroke-width="3" fill="none" opacity="0.4"/>
+              
+              <!-- Face Glow -->
+              <circle cx="120" cy="95" r="40" fill="#00D9FF" opacity="0.1"/>
+              
+              <!-- Eyes -->
+              <ellipse cx="100" cy="85" rx="8" ry="10" fill="#1E2444">
+                <animate attributeName="ry" values="10;1;10;10" keyTimes="0;0.1;0.2;1" dur="4s" repeatCount="indefinite"/>
+              </ellipse>
+              <ellipse cx="140" cy="85" rx="8" ry="10" fill="#1E2444">
+                <animate attributeName="ry" values="10;1;10;10" keyTimes="0;0.1;0.2;1" dur="4s" repeatCount="indefinite"/>
+              </ellipse>
+              <circle cx="102" cy="82" r="3" fill="#FFFFFF"/>
+              <circle cx="142" cy="82" r="3" fill="#FFFFFF"/>
+              
+              <!-- Cheeks -->
+              <ellipse cx="85" cy="100" rx="10" ry="7" fill="#FF7BAC" opacity="0.4"/>
+              <ellipse cx="155" cy="100" rx="10" ry="7" fill="#FF7BAC" opacity="0.4"/>
+              
+              <!-- Nose -->
+              <ellipse cx="120" cy="95" rx="5" ry="4" fill="#1E2444"/>
+              
+              <!-- Mouth -->
+              <path d="M105 105 Q120 115 135 105" stroke="#1E2444" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              
+              <!-- Chest Reactor / Button -->
+              <circle cx="120" cy="160" r="12" fill="#0A1628"/>
+              <circle cx="120" cy="160" r="9" fill="#00D9FF" opacity="0.8">
+                <animate attributeName="r" values="9;11;9" dur="2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.8;0.4;0.8" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="120" cy="160" r="5" fill="#FFFFFF" opacity="0.9"/>
+            </svg>
+            
+            <!-- Floating Elements -->
+            <div class="hero-float-element element-rocket">
+              <i class="fas fa-rocket"></i>
+            </div>
+            <div class="hero-float-element element-star">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="hero-float-element element-gift">
+              <i class="fas fa-gift"></i>
+            </div>
+            <div class="hero-float-element element-gem">
+              <i class="fas fa-gem"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Statistics Row -->
+      <div class="hero-stats-row hero-stats-animated">
+        <div class="hero-stat-card">
+          <div class="hero-stat-icon" style="background:rgba(110,123,255,0.1);color:var(--primary)">
+            <i class="fas fa-cubes"></i>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-target="500">0</div>
+            <div class="hero-stat-label">Products</div>
+          </div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-icon" style="background:rgba(0,217,255,0.1);color:var(--secondary)">
+            <i class="fas fa-child"></i>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-target="15000">0</div>
+            <div class="hero-stat-label">Happy Customers</div>
+          </div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-icon" style="background:rgba(168,85,247,0.1);color:var(--accent)">
+            <i class="fas fa-award"></i>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-target="50">0</div>
+            <div class="hero-stat-label">Premium Brands</div>
+          </div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-icon" style="background:rgba(245,158,11,0.1);color:var(--warning)">
+            <i class="fas fa-star"></i>
+          </div>
+          <div>
+            <div class="hero-stat-num">4.8</div>
+            <div class="hero-stat-label">Avg Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="hero-scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="featured-head fade-in">
+        <div>
+          <div class="section-label">Featured Toys</div>
+          <h2 class="section-title" style="text-align:left">Discover a Galaxy of Play</h2>
+        </div>
+        <a href="javascript:void(0)" class="view-all-btn" onclick="navigateTo('shop')">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="deal-section fade-in">
+        <div class="deal-grid">
+          <div class="deal-content">
+            <div class="section-label" style="justify-content:flex-start;margin-bottom:8px"><span style="background:none;width:auto;height:auto;padding:6px 16px;border-radius:20px;background:var(--danger);color:#fff;letter-spacing:1px">DEAL OF THE GALAXY</span></div>
+            <h2>Cryo-Lack Capsules</h2>
+            <p>Unlock the power of cryogenic exploration with these premium educational capsules. Perfect for young scientists and explorers ready to discover new worlds.</p>
+            <div class="deal-price">
+              <span class="deal-price-now">PKR120.00</span>
+              <span class="deal-price-old">PKR180.00</span>
+              <span class="deal-discount-tag">-33%</span>
+            </div>
+            <div class="deal-timer">
+              <div class="timer-box"><div class="timer-num" id="dealHours">12</div><div class="timer-label">Hours</div></div>
+              <div class="timer-box"><div class="timer-num" id="dealMins">34</div><div class="timer-label">Mins</div></div>
+              <div class="timer-box"><div class="timer-num" id="dealSecs">56</div><div class="timer-label">Secs</div></div>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="showToast('Added to cart!','success')"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+          </div>
+          <div class="deal-image">
+            <img src="images/cryo.avif" alt="Cryo-Lack Capsules" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="text-align:center">
+        <div class="section-label fade-in">Our Impact</div>
+        <h2 class="section-title fade-in">ToyNova By The Numbers</h2>
+      </div>
+      <div class="numbers-section fade-in">
+        <div class="counters-grid">
+          <div class="counter-item"><div class="counter-num" data-target="15000" data-suffix="+">0</div><div class="counter-label">Happy Kids</div></div>
+          <div class="counter-item"><div class="counter-num" data-target="500" data-suffix="+">0</div><div class="counter-label">Toys Available</div></div>
+          <div class="counter-item"><div class="counter-num" data-target="50" data-suffix="+">0</div><div class="counter-label">Premier Brands</div></div>
+          <div class="counter-item"><div class="counter-num" data-target="48" data-suffix="K+" data-divide="10">0</div><div class="counter-label">Online Sales</div></div>
+          <div class="counter-item"><div class="counter-num" data-target="48" data-suffix="" data-divide="10" data-prefix="4.">0</div><div class="counter-label">Rating</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="text-align:center">
+        <div class="section-label fade-in">Customer Love</div>
+        <h2 class="section-title fade-in">What Parents Say About Us</h2>
+        <p class="section-subtitle fade-in">Real stories from families who discovered the magic of ToyNova.</p>
+      </div>
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testi-text">"ToyNova has the most amazing selection of educational toys! My kids love the STEM kits, and I love that they're learning while having fun. The quality is outstanding."</p>
+          <div class="testi-author"><img class="testi-avatar" src="https://picsum.photos/seed/parent1/88/88.jpg" alt="Sarah"><div><div class="testi-name">Sarah Mitchell</div><div class="testi-role">Mother of 2</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testi-text">"The Cryo-Lack Capsules were a hit at our daughter's birthday! The packaging was premium and delivery was super fast. ToyNova is now our go-to toy store."</p>
+          <div class="testi-author"><img class="testi-avatar" src="https://picsum.photos/seed/parent2/88/88.jpg" alt="James"><div><div class="testi-name">James Rodriguez</div><div class="testi-role">Father of 3</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p class="testi-text">"As a teacher, I recommend ToyNova to all my parents. The educational value of their toys is unmatched, and the prices are very reasonable for the quality you get."</p>
+          <div class="testi-author"><img class="testi-avatar" src="https://picsum.photos/seed/parent3/88/88.jpg" alt="Priya"><div><div class="testi-name">Priya Sharma</div><div class="testi-role">Teacher & Parent</div></div></div>
+        </div>
+      </div>
+      <div class="testi-nav">
+        <button onclick="slideTesti(-1)" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+        <button onclick="slideTesti(1)" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+    <div class="grid" id="product-list">
+        <!-- Products yahan aayenge JS se -->
+    </div>
+
+<!-- ===== SHOP PAGE ===== -->
+<!-- <div id="page-shop" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="text-align:center">
+        <div class="section-label fade-in">Marketplace</div>
+        <h2 class="section-title fade-in">Shop All Toys</h2>
+        <p class="section-subtitle fade-in">Browse our entire collection of premium toys and learning kits.</p>
+      </div>
+      <div class="shop-filter-bar fade-in">
+        <button class="shop-filter-btn active" data-category="All" onclick="setShopCategory('All')">All</button>
+        <button class="shop-filter-btn" data-category="Action Figures" onclick="setShopCategory('Action Figures')">Action Figures</button>
+        <button class="shop-filter-btn" data-category="Educational" onclick="setShopCategory('Educational')">Educational</button>
+        <button class="shop-filter-btn" data-category="Building Sets" onclick="setShopCategory('Building Sets')">Building Sets</button>
+        <button class="shop-filter-btn" data-category="STEM Kits" onclick="setShopCategory('STEM Kits')">STEM Kits</button>
+        <button class="shop-filter-btn" data-category="Board Games" onclick="setShopCategory('Board Games')">Board Games</button>
+        <button class="shop-filter-btn" data-category="Remote Control" onclick="setShopCategory('Remote Control')">Remote Control</button>
+        <button class="shop-filter-btn" data-category="Arts & Crafts" onclick="setShopCategory('Arts & Crafts')">Arts & Crafts</button>
+        <button class="shop-filter-btn" data-category="Outdoor Play" onclick="setShopCategory('Outdoor Play')">Outdoor Play</button>
+      </div>
+      <div class="featured-grid" id="shopGrid"></div>
+    </div>
+  </section>
+</div> -->
+
+<!-- ===== CATEGORIES PAGE ===== -->
+<!-- <div id="page-categories" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="text-align:center">
+        <div class="section-label fade-in">Discover Categories</div>
+        <h2 class="section-title fade-in">ToyNova Categories</h2>
+        <p class="section-subtitle fade-in">Find the perfect toy for every young explorer in our galaxy of categories.</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card fade-in" onclick="navigateTo('shop', 'Action Figures')">
+          <div class="cat-icon" style="background:rgba(110,123,255,0.1);color:var(--primary)"><i class="fas fa-mask"></i></div>
+          <h3>Action Figures</h3><p>120+ Products</p>
+        </div>
+        <div class="cat-card fade-in" onclick="navigateTo('shop', 'Educational')">
+          <div class="cat-icon" style="background:rgba(0,217,255,0.1);color:var(--secondary)"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Educational</h3><p>95+ Products</p>
+        </div>
+        <div class="cat-card fade-in" onclick="navigateTo('shop', 'Building Sets')">
+          <div class="cat-icon" style="background:rgba(168,85,247,0.1);color:var(--accent)"><i class="fas fa-cubes"></i></div>
+          <h3>Building Sets</h3><p>80+ Products</p>
+        </div>
+        <div class="cat-card fade-in" onclick="navigateTo('shop', 'STEM Kits')">
+          <div class="cat-icon" style="background:rgba(16,185,129,0.1);color:var(--success)"><i class="fas fa-microscope"></i></div>
+          <h3>STEM Kits</h3><p>65+ Products</p>
+        </div>
+        <div class="cat-card fade-in" onclick="navigateTo('shop', 'Board Games')">
+          <div class="cat-icon" style="background:rgba(245,158,11,0.1);color:var(--warning)"><i class="fas fa-dice"></i></div>
+          <h3>Board Games</h3><p>70+ Products</p>
+        </div>
+        <div class="cat-card fade-in" onclick="navigateTo('shop', 'Remote Control')">
+          <div class="cat-icon" style="background:rgba(239,68,68,0.1);color:var(--danger)"><i class="fas fa-gamepad"></i></div>
+          <h3>Remote Control</h3><p>55+ Products</p>
+        </div>
+        <div class="cat-card fade-in" onclick="navigateTo('shop', 'Arts & Crafts')">
+          <div class="cat-icon" style="background:rgba(236,72,153,0.1);color:#EC4899"><i class="fas fa-paint-brush"></i></div>
+          <h3>Arts & Crafts</h3><p>90+ Products</p>
+        </div>
+        <div class="cat-card fade-in" onclick="navigateTo('shop', 'Outdoor Play')">
+          <div class="cat-icon" style="background:rgba(34,197,94,0.1);color:#22C55E"><i class="fas fa-futbol"></i></div>
+          <h3>Outdoor Play</h3><p>75+ Products</p>
+        </div>
+      </div>
+      
+      <div class="brands-section fade-in" style="margin-top:60px">
+        <div class="text-center" style="text-align:center;margin-bottom:36px">
+          <div class="section-label">Shop By Premier Brands</div>
+          <h2 class="section-title">Trusted by Parents Worldwide</h2>
+        </div>
+        <div class="brands-grid">
+          <button class="brand-item" type="button" onclick="goToBrand('LEGO')">LEGO</button>
+          <button class="brand-item" type="button" onclick="goToBrand('Hasbro')">Hasbro</button>
+          <button class="brand-item" type="button" onclick="goToBrand('Mattel')">Mattel</button>
+          <button class="brand-item" type="button" onclick="goToBrand('Fisher-Price')" style="font-size:0.75rem">Fisher-Price</button>
+          <button class="brand-item" type="button" onclick="goToBrand('Nerf')">Nerf</button>
+          <button class="brand-item" type="button" onclick="goToBrand('Hot Wheels')" style="font-size:0.78rem">Hot Wheels</button>
+          <button class="brand-item" type="button" onclick="goToBrand('Barbie')">Barbie</button>
+          <button class="brand-item" type="button" onclick="goToBrand('Playmobil')" style="font-size:0.78rem">Playmobil</button>
+          <button class="brand-item" type="button" onclick="goToBrand('Ravensburger')" style="font-size:0.72rem">Ravensburger</button>
+          <button class="brand-item" type="button" onclick="goToBrand('Melissa & Doug')" style="font-size:0.7rem">Melissa & Doug</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div> -->
+
+<!-- ===== ABOUT PAGE ===== -->
+<!-- <div id="page-about" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="text-align:center">
+        <div class="section-label fade-in">About Us</div>
+        <h2 class="section-title fade-in">The ToyNova Story</h2>
+        <p class="section-subtitle fade-in">Pioneering the future of play and learning since 2024.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card fade-in">
+          <div class="about-icon" style="background:rgba(110,123,255,0.1);color:var(--primary)"><i class="fas fa-rocket"></i></div>
+          <h3>Our Mission</h3>
+          <p>To bridge the gap between play and education by providing a platform where children can explore, learn, and grow through innovative toys and STEM kits.</p>
+        </div>
+        <div class="about-card fade-in">
+          <div class="about-icon" style="background:rgba(0,217,255,0.1);color:var(--secondary)"><i class="fas fa-lightbulb"></i></div>
+          <h3>Our Vision</h3>
+          <p>A world where every child has access to premium educational toys that spark creativity, build critical skills, and inspire the innovators of tomorrow.</p>
+        </div>
+        <div class="about-card fade-in">
+          <div class="about-icon" style="background:rgba(168,85,247,0.1);color:var(--accent)"><i class="fas fa-heart"></i></div>
+          <h3>Our Values</h3>
+          <p>Quality, safety, and educational value are at the core of everything we do. We carefully curate every product to ensure it meets our high standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div> -->
+
+<!-- ===== CONTACT PAGE ===== -->
+<!-- <div id="page-contact" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="text-align:center">
+        <div class="section-label fade-in">Get In Touch</div>
+        <h2 class="section-title fade-in">Contact Us</h2>
+        <p class="section-subtitle fade-in">We're here to help you navigate the galaxy of play.</p>
+      </div>
+      <div class="contact-grid fade-in">
+        <div class="contact-info">
+          <div class="contact-info-card">
+            <div class="contact-info-icon" style="background:rgba(110,123,255,0.1);color:var(--primary)"><i class="fas fa-envelope"></i></div>
+            <div><h4>Email Us</h4><p>hello@toynova.com</p></div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon" style="background:rgba(0,217,255,0.1);color:var(--secondary)"><i class="fas fa-phone"></i></div>
+            <div><h4>Call Us</h4><p>+1 131 7822 89070</p></div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon" style="background:rgba(168,85,247,0.1);color:var(--accent)"><i class="fas fa-map-marker-alt"></i></div>
+            <div><h4>Location</h4><p>Galaxy of Play, Innovation Sector</p></div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3 style="font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:20px">Send a Message</h3>
+          <div class="form-group"><label>Full Name</label><input class="form-input" type="text" placeholder="Your name"></div>
+          <div class="form-group"><label>Email Address</label><input class="form-input" type="email" placeholder="you@email.com"></div>
+          <div class="form-group"><label>Message</label><textarea class="form-input" placeholder="Describe your question..."></textarea></div>
+          <button class="btn btn-primary" style="width:100%" onclick="showToast('Message sent!','success')">Send Message <i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+      
+      <div class="faq-section fade-in" style="margin-top:48px">
+        <h3 class="text-center" style="font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:24px;text-align:center">Frequently Asked Questions</h3>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is ToyNova? <i class="fas fa-chevron-down"></i></div><div class="faq-a"><p>ToyNova is a premium toy marketplace specializing in educational toys, STEM kits, and innovative playthings for young minds.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How long does shipping take? <i class="fas fa-chevron-down"></i></div><div class="faq-a"><p>Standard shipping takes 3-5 business days. Express shipping options are available at checkout.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you offer international shipping? <i class="fas fa-chevron-down"></i></div><div class="faq-a"><p>Yes! We ship worldwide. International shipping costs are calculated at checkout based on your location.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is your return policy? <i class="fas fa-chevron-down"></i></div><div class="faq-a"><p>We offer a 30-day money-back guarantee on all products. Items must be in original condition.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div> -->
+
+<!-- ===== BLOG PAGE ===== -->
+<!-- <div id="page-blog" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="text-align:center">
+        <div class="section-label fade-in">Insights</div>
+        <h2 class="section-title fade-in">Blog & Articles</h2>
+        <p class="section-subtitle fade-in">Stay informed with the latest in toys, learning strategies, and industry trends.</p>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card fade-in">
+          <img class="blog-card-img" src="https://picsum.photos/seed/blog1/600/400.jpg" alt="Blog 1">
+          <div class="blog-card-body"><div class="blog-date">Dec 15, 2024</div><h3>The Future of Educational Toys in 2025</h3><p>How innovative playthings are reshaping education and creating industry-ready graduates worldwide.</p></div>
+        </div>
+        <div class="blog-card fade-in">
+          <img class="blog-card-img" src="https://picsum.photos/seed/blog2/600/400.jpg" alt="Blog 2">
+          <div class="blog-card-body"><div class="blog-date">Dec 10, 2024</div><h3>Building STEM Skills Through Play</h3><p>A comprehensive guide to using building sets and kits to develop critical thinking skills.</p></div>
+        </div>
+        <div class="blog-card fade-in">
+          <img class="blog-card-img" src="https://picsum.photos/seed/blog3/600/400.jpg" alt="Blog 3">
+          <div class="blog-card-body"><div class="blog-date">Dec 5, 2024</div><h3>Why Mentors Matter in Learning</h3><p>Discover how guided play can shorten the learning curve and open doors for children.</p></div>
+        </div>
+        <div class="blog-card fade-in">
+          <img class="blog-card-img" src="https://picsum.photos/seed/blog4/600/400.jpg" alt="Blog 4">
+          <div class="blog-card-body"><div class="blog-date">Nov 28, 2024</div><h3>Top 10 Toys for Creative Thinking</h3><p>From blocks to robotics â€” everything you need to know to build creative thinking skills.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div> -->
+
+<!-- ===== LOGIN PAGE ===== -->
+<!-- <div id="page-login" class="page">
+  <div class="auth-page">
+    <div class="auth-left">
+      <div class="auth-left-bg"></div>
+      <div class="auth-left-content">
+        <div class="auth-left-logo">TOYNOVA</div>
+        <h1 class="auth-left-h1">UNLOCK THE GALAXY OF PLAY</h1>
+        <p class="auth-left-p">JOIN OUR INNOVATORS COMMUNITY</p>
+        <div class="auth-left-toys">
+          <div class="auth-toy">ðŸš€</div>
+          <div class="auth-toy">ðŸ§¸</div>
+          <div class="auth-toy">ðŸ¤–</div>
+          <div class="auth-toy">ðŸ¦„</div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-right-inner">
+        <h2>Login to ToyNova</h2>
+        <p class="auth-subtitle">Welcome back! Please enter your details.</p>
+        
+        <div class="social-btns">
+          <button class="social-btn" onclick="showToast('Apple login coming soon','error')"><i class="fab fa-apple"></i> Apple</button>
+          <button class="social-btn" onclick="showToast('Google login coming soon','error')"><i class="fab fa-google"></i> Google</button>
+        </div>
+        
+        <div class="auth-divider">or login with</div>
+        
+        <div class="auth-tabs">
+          <div class="auth-tab active" onclick="switchLoginTab('email',this)">Email</div>
+          <div class="auth-tab" onclick="switchLoginTab('phone',this)">Phone</div>
+        </div>
+        
+        <form id="loginForm" onsubmit="return handleLogin(event)">
+          <div id="loginEmailField" class="form-group">
+            <label>Email Address *</label>
+            <input class="form-input" type="email" id="loginEmail" placeholder="you@example.com" oninput="validateLogin()">
+            <div class="form-error" id="loginEmailErr"><i class="fas fa-exclamation-circle"></i> Invalid email address</div>
+          </div>
+          
+          <div id="loginPhoneField" class="form-group" style="display:none">
+            <label>Phone Number *</label>
+            <div class="country-select">
+              <select class="form-input country-code" id="loginCountryCode">
+                <option value="+1">+1 US</option>
+                <option value="+44">+44 UK</option>
+                <option value="+92">+92 PK</option>
+                <option value="+91">+91 IN</option>
+              </select>
+              <input class="form-input" type="tel" id="loginPhone" placeholder="Phone number" oninput="validateLogin()">
+            </div>
+            <div class="form-error" id="loginPhoneErr"><i class="fas fa-exclamation-circle"></i> Invalid phone number</div>
+          </div>
+          
+          <div class="form-group">
+            <label>Password *</label>
+            <div class="password-wrap">
+              <input class="form-input" type="password" id="loginPassword" placeholder="Enter your password" oninput="validateLogin()">
+              <span class="password-toggle" onclick="togglePassword('loginPassword',this)"><i class="far fa-eye"></i></span>
+            </div>
+            <div class="form-error" id="loginPasswordErr"><i class="fas fa-exclamation-circle"></i> Password must be 8+ chars, uppercase, lowercase, number, special char</div>
+          </div>
+          
+          <div class="auth-remember">
+            <label><input type="checkbox" id="loginRemember"> Remember me</label>
+            <a href="javascript:void(0)" onclick="showToast('Reset link sent!','success')">Forgot Password?</a>
+          </div>
+          
+          <button type="submit" class="auth-submit" id="loginBtn" disabled>Login</button>
+        </form>
+        
+        <div class="auth-switch">Don't have an account? <a href="javascript:void(0)" onclick="navigateTo('signup')">Sign Up</a></div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- ===== SIGNUP PAGE ===== -->
+<!-- <div id="page-signup" class="page">
+  <div class="auth-page">
+    <div class="auth-left">
+      <div class="auth-left-bg"></div>
+      <div class="auth-left-content">
+        <div class="auth-left-logo">TOYNOVA</div>
+        <h1 class="auth-left-h1">UNLOCK THE GALAXY OF PLAY</h1>
+        <p class="auth-left-p">JOIN OUR INNOVATORS COMMUNITY</p>
+        <div class="auth-left-toys">
+          <div class="auth-toy">ðŸš€</div>
+          <div class="auth-toy">ðŸ§¸</div>
+          <div class="auth-toy">ðŸ¤–</div>
+          <div class="auth-toy">ðŸ¦„</div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-right-inner">
+        <h2>Sign Up to ToyNova</h2>
+        <p class="auth-subtitle">Create your account and start exploring.</p>
+        
+        <div class="social-btns">
+          <button class="social-btn" onclick="showToast('Apple signup coming soon','error')"><i class="fab fa-apple"></i> Apple</button>
+          <button class="social-btn" onclick="showToast('Google signup coming soon','error')"><i class="fab fa-google"></i> Google</button>
+        </div>
+        
+        <div class="auth-divider">or register with</div>
+        
+        <form id="signupForm" onsubmit="return handleSignup(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name *</label>
+              <input class="form-input" type="text" id="signupFirst" placeholder="First name" oninput="validateSignup()">
+              <div class="form-error" id="signupFirstErr"><i class="fas fa-exclamation-circle"></i> Min 2 characters</div>
+            </div>
+            <div class="form-group">
+              <label>Last Name *</label>
+              <input class="form-input" type="text" id="signupLast" placeholder="Last name" oninput="validateSignup()">
+              <div class="form-error" id="signupLastErr"><i class="fas fa-exclamation-circle"></i> Min 2 characters</div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input class="form-input" type="email" id="signupEmail" placeholder="you@example.com" oninput="validateSignup()">
+            <div class="form-error" id="signupEmailErr"><i class="fas fa-exclamation-circle"></i> Invalid email address</div>
+          </div>
+          
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <div class="country-select">
+              <select class="form-input country-code" id="signupCountryCode">
+                <option value="+1">+1 US</option>
+                <option value="+44">+44 UK</option>
+                <option value="+32">+32 BE</option>
+                <option value="+92">+92 PK</option>
+                <option value="+91">+91 IN</option>
+              </select>
+              <input class="form-input" type="tel" id="signupPhone" placeholder="Phone number" oninput="validateSignup()">
+            </div>
+            <div class="form-error" id="signupPhoneErr"><i class="fas fa-exclamation-circle"></i> Invalid phone number</div>
+          </div>
+          
+          <div class="form-group">
+            <label>Password *</label>
+            <div class="password-wrap">
+              <input class="form-input" type="password" id="signupPassword" placeholder="Create a strong password" oninput="checkPasswordStrength(this.value);validateSignup()">
+              <span class="password-toggle" onclick="togglePassword('signupPassword',this)"><i class="far fa-eye"></i></span>
+            </div>
+            <div class="password-strength" id="pwStrength">
+              <div class="password-strength-bar"></div>
+              <div class="password-strength-bar"></div>
+              <div class="password-strength-bar"></div>
+              <div class="password-strength-bar"></div>
+            </div>
+            <div style="font-size:0.72rem;color:var(--text-dim);margin-top:4px" id="pwHint">8+ chars, uppercase, lowercase, number, special</div>
+            <div class="form-error" id="signupPasswordErr"><i class="fas fa-exclamation-circle"></i> Password does not meet requirements</div>
+          </div>
+          
+          <div class="auth-remember">
+            <label><input type="checkbox" id="signupTerms"> I agree to Terms & Conditions</label>
+          </div>
+          
+          <button type="submit" class="auth-submit" id="signupBtn" disabled>Create Account</button>
+        </form>
+        
+        <div class="auth-switch">Already have an account? <a href="javascript:void(0)" onclick="navigateTo('login')">Log In</a></div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- ===== CART PAGE ===== -->
+<div id="page-cart" class="page">
+  <section class="section">
+    <div class="container">
+      <div style="margin-bottom:36px">
+        <h2 class="section-title" style="text-align:left;margin-bottom:8px">Shopping Cart</h2>
+        <p style="color:var(--text-muted)">Review your items before checkout</p>
+      </div>
+      
+      <div class="cart-grid">
+        <div class="cart-items-section">
+          <div id="cartItemsContainer"></div>
+        </div>
+        
+        <div class="cart-summary-section">
+          <div class="cart-summary-card">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="subtotal">PKR 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping:</span>
+              <span id="shipping">PKR 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax:</span>
+              <span id="tax">PKR 0</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row" style="font-weight:700;font-size:1.1rem">
+              <span>Grand Total:</span>
+              <span id="grandTotal">PKR 0</span>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:20px" onclick="navigateTo('checkout')">Proceed to Checkout</button>
+            <button class="btn btn-secondary" style="width:100%;margin-top:10px" onclick="navigateTo('shop')">Continue Shopping</button>
+            <button class="btn" style="width:100%;margin-top:10px;background:var(--glass);color:var(--danger);border:1px solid var(--glass-border)" onclick="clearCart()">Clear Cart</button>
+          </div>
+        </div>
+      </div>
+      
+      <div id="emptyCartMessage" style="display:none;text-align:center;padding:60px 20px">
+        <div style="font-size:5rem;margin-bottom:20px;opacity:0.5"><i class="fas fa-shopping-cart"></i></div>
+        <h3 style="font-size:1.3rem;color:#fff;margin-bottom:12px">Your Cart is Empty</h3>
+        <p style="color:var(--text-muted);margin-bottom:30px">Start shopping to add items to your cart</p>
+        <button class="btn btn-primary" onclick="navigateTo('shop')">Start Shopping</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== WISHLIST PAGE ===== -->
+<div id="page-wishlist" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="wishlist-page-shell">
+        <div class="wishlist-hero-card">
+          <div class="wishlist-hero-copy">
+            <span class="wishlist-eyebrow">Wishlist</span>
+            <h2 class="section-title" style="text-align:left;margin-bottom:8px">Your curated toy wish list</h2>
+            <p>Save your favorite collectibles, build-your-own sets, and next-up surprises in one premium space, ready whenever you are.</p>
+            <div class="wishlist-hero-actions">
+              <button class="btn btn-primary" onclick="navigateTo('shop')">Browse New Arrivals</button>
+              <button class="btn btn-secondary" onclick="navigateTo('categories')">Explore Categories</button>
+            </div>
+          </div>
+          <div class="wishlist-hero-stats">
+            <div class="wishlist-stat">
+              <strong>24/7</strong>
+              <span>Ready to checkout</span>
+            </div>
+            <div class="wishlist-stat">
+              <strong>Fast</strong>
+              <span>Priority pickup</span>
+            </div>
+            <div class="wishlist-stat">
+              <strong>Premium</strong>
+              <span>Curated picks</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="wishlistItemsContainer" class="wishlist-items-host"></div>
+
+        <div id="emptyWishlistMessage" class="wishlist-empty-state" style="display:none">
+          <div class="wishlist-empty-icon"><i class="far fa-heart"></i></div>
+          <h3>Your Wishlist is Empty</h3>
+          <p>Add a few favorites and keep your dream toy lineup ready for checkout.</p>
+          <button class="btn btn-primary" onclick="navigateTo('shop')">Explore Toys</button>
+        </div>
+
+        <section class="wishlist-recommendations" id="recommended-wishlist">
+          <div class="wishlist-section-heading">
+            <div>
+              <span class="wishlist-eyebrow">Recommended</span>
+              <h3>More favorites you may love</h3>
+            </div>
+            <button class="btn btn-secondary" onclick="navigateTo('shop')">View All</button>
+          </div>
+          <div class="wishlist-reco-grid">
+            <article class="wishlist-reco-card">
+              <div class="wishlist-reco-badge">Hot Deal</div>
+              <h4>Galaxy Racer Set</h4>
+              <p>Speed, glow, and collectible finish in one dynamic set.</p>
+              <span>PKR 12,500</span>
+            </article>
+            <article class="wishlist-reco-card">
+              <div class="wishlist-reco-badge">New</div>
+              <h4>Neon Drift Bot</h4>
+              <p>Interactive lights and a compact design made for everyday play.</p>
+              <span>PKR 9,800</span>
+            </article>
+            <article class="wishlist-reco-card">
+              <div class="wishlist-reco-badge">Limited</div>
+              <h4>Cosmic Builder Lab</h4>
+              <p>Build, explore, and create endless worlds with premium pieces.</p>
+              <span>PKR 15,200</span>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== CHECKOUT PAGE ===== -->
+<div id="page-checkout" class="page">
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title" style="text-align:left;margin-bottom:36px">Checkout</h2>
+      
+      <div class="checkout-grid">
+        <div class="checkout-form-section">
+          <div class="checkout-card">
+            <h3 style="margin-bottom:20px"><i class="fas fa-user" style="margin-right:10px;color:var(--secondary)"></i>Customer Information</h3>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input class="form-input" type="text" id="checkoutFullName" placeholder="Full name">
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input class="form-input" type="email" id="checkoutEmail" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input class="form-input" type="tel" id="checkoutPhone" placeholder="Your phone number">
+            </div>
+          </div>
+          
+          <div class="checkout-card">
+            <h3 style="margin-bottom:20px"><i class="fas fa-map-marker-alt" style="margin-right:10px;color:var(--secondary)"></i>Shipping Address</h3>
+            <div class="form-group">
+              <label>Street Address</label>
+              <input class="form-input" type="text" id="checkoutStreet" placeholder="Street address">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>City</label>
+                <input class="form-input" type="text" id="checkoutCity" placeholder="City">
+              </div>
+              <div class="form-group">
+                <label>State/Province</label>
+                <input class="form-input" type="text" id="checkoutState" placeholder="State">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Postal Code</label>
+                <input class="form-input" type="text" id="checkoutZip" placeholder="Postal code">
+              </div>
+              <div class="form-group">
+                <label>Country</label>
+                <input class="form-input" type="text" id="checkoutCountry" placeholder="Country">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Order Notes</label>
+              <textarea class="form-input" id="checkoutNotes" rows="3" placeholder="Optional delivery instructions"></textarea>
+            </div>
+          </div>
+          
+          <div class="checkout-card">
+            <h3 style="margin-bottom:20px"><i class="fas fa-credit-card" style="margin-right:10px;color:var(--secondary)"></i>Payment Method</h3>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px">
+              <label style="cursor:pointer;padding:10px 12px;border:1px solid var(--glass-border);border-radius:10px;background:var(--glass2)">
+                <input type="radio" name="paymentMethod" value="card" checked style="margin-right:8px">
+                <span style="font-weight:500">Credit Card</span>
+              </label>
+              <label style="cursor:pointer;padding:10px 12px;border:1px solid var(--glass-border);border-radius:10px;background:var(--glass2)">
+                <input type="radio" name="paymentMethod" value="debit" style="margin-right:8px">
+                <span style="font-weight:500">Debit Card</span>
+              </label>
+              <label style="cursor:pointer;padding:10px 12px;border:1px solid var(--glass-border);border-radius:10px;background:var(--glass2)">
+                <input type="radio" name="paymentMethod" value="paypal" style="margin-right:8px">
+                <span style="font-weight:500">PayPal</span>
+              </label>
+              <label style="cursor:pointer;padding:10px 12px;border:1px solid var(--glass-border);border-radius:10px;background:var(--glass2)">
+                <input type="radio" name="paymentMethod" value="cod" style="margin-right:8px">
+                <span style="font-weight:500">Cash on Delivery</span>
+              </label>
+              <label style="cursor:pointer;padding:10px 12px;border:1px solid var(--glass-border);border-radius:10px;background:var(--glass2)">
+                <input type="radio" name="paymentMethod" value="stripe" style="margin-right:8px">
+                <span style="font-weight:500">Stripe</span>
+              </label>
+            </div>
+            <div id="cardPaymentDetails">
+              <div class="form-group">
+                <label>Card Number</label>
+                <input class="form-input" type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Expiry Date</label>
+                  <input class="form-input" type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                </div>
+                <div class="form-group">
+                  <label>CVV</label>
+                  <input class="form-input" type="text" id="cardCVV" placeholder="123" maxlength="3">
+                </div>
+              </div>
+            </div>
+            <div class="auth-remember" style="margin-top:16px">
+              <label><input type="checkbox" id="checkoutTerms"> I agree to the Terms & Conditions</label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="checkout-summary-section">
+          <div class="checkout-summary-card">
+            <h3>Order Summary</h3>
+            <div id="checkoutItemsPreview" style="max-height:300px;overflow-y:auto;margin-bottom:20px"></div>
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="checkoutSubtotal">PKR 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping:</span>
+              <span id="checkoutShipping">PKR 0</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax:</span>
+              <span id="checkoutTax">PKR 0</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row" style="font-weight:700;font-size:1.1rem">
+              <span>Grand Total:</span>
+              <span id="checkoutTotal">PKR 0</span>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:20px" onclick="placeOrder()">Place Order</button>
+            <button class="btn btn-secondary" style="width:100%;margin-top:10px" onclick="navigateTo('cart')">Back to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0">
+          <img src="images/logo.png" alt="ToyNova Logo" width="48" height="48">
+        </div>
+        <p>Discover innovative toys for young minds. We bring you the best educational, creative, and fun toys from premier brands worldwide.</p>
+        <div class="footer-social">
+          <a href="javascript:void(0)" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="javascript:void(0)" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="javascript:void(0)" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="javascript:void(0)" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a onclick="navigateTo('shop')">Featured Toys</a>
+        <a onclick="navigateTo('categories')">Categories</a>
+        <a href="javascript:void(0)">New Arrivals</a>
+        <a href="javascript:void(0)">Best Sellers</a>
+        <a href="javascript:void(0)">Deals & Offers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a onclick="navigateTo('about')">About Us</a>
+        <a onclick="navigateTo('blog')">Blog</a>
+        <a onclick="navigateTo('contact')">Contact</a>
+        <a href="careers.html">Careers</a>
+        <a href="press.html">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="help-center.html">Help Center</a>
+        <a href="shipping.html">Shipping Info</a>
+        <a href="returns-refunds.html">Returns & Refunds</a>
+        <a href="careers.html">Careers</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ToyNova. All rights reserved.</p>
+      <p>Designed with <i class="fas fa-heart" style="color:var(--accent)"></i> for young innovators</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CHAT WIDGET ===== -->
+<div class="chat-widget">
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">ToyNova Support <button onclick="toggleChat()" aria-label="Close"><i class="fas fa-times"></i></button></div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg bot">Hello! Welcome to ToyNova support. How can I help you today? ðŸ§¸</div>
+    </div>
+    <div class="chat-input-wrap">
+      <input type="text" placeholder="Type a message..." id="chatInput" onkeypress="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button class="chat-toggle" onclick="toggleChat()" aria-label="Open chat"><i class="fas fa-comment-dots"></i></button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

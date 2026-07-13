@@ -1,0 +1,507 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- SweetAlert2 -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.12/dist/sweetalert2.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+
+  <div id="loader">
+    <div class="loader-teddy">
+      <div class="loader-orbit"></div>
+      <div class="loader-orbit2"></div>
+      <svg class="teddy-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="72" rx="34" ry="32" fill="#7C8CFF"/>
+        <ellipse cx="60" cy="72" rx="28" ry="26" fill="#8B9AFF"/>
+        <circle cx="42" cy="36" r="16" fill="#7C8CFF"/>
+        <circle cx="42" cy="36" r="12" fill="#FFB0C8"/>
+        <circle cx="78" cy="36" r="16" fill="#7C8CFF"/>
+        <circle cx="78" cy="36" r="12" fill="#FFB0C8"/>
+        <circle cx="60" cy="52" r="26" fill="#7C8CFF"/>
+        <circle cx="60" cy="52" r="22" fill="#8B9AFF"/>
+        <ellipse cx="50" cy="48" rx="5" ry="5.5" fill="#1E2444">
+          <animate attributeName="ry" values="5.5;0.5;5.5" dur="3s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="70" cy="48" rx="5" ry="5.5" fill="#1E2444">
+          <animate attributeName="ry" values="5.5;0.5;5.5" dur="3s" repeatCount="indefinite"/>
+        </ellipse>
+        <circle cx="52" cy="46" r="2" fill="#fff" opacity="0.8"/>
+        <circle cx="72" cy="46" r="2" fill="#fff" opacity="0.8"/>
+        <ellipse cx="60" cy="56" rx="4" ry="3" fill="#1E2444"/>
+        <path d="M55 60 Q60 65 65 60" stroke="#1E2444" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="44" cy="58" rx="7" ry="5" fill="#FFB0C8" opacity="0.4"/>
+        <ellipse cx="76" cy="58" rx="7" ry="5" fill="#FFB0C8" opacity="0.4"/>
+        <ellipse cx="38" cy="82" rx="10" ry="8" fill="#7C8CFF" transform="rotate(-20 38 82)"/>
+        <ellipse cx="82" cy="82" rx="10" ry="8" fill="#7C8CFF" transform="rotate(20 82 82)"/>
+        <ellipse cx="46" cy="98" rx="12" ry="8" fill="#7C8CFF"/>
+        <ellipse cx="74" cy="98" rx="12" ry="8" fill="#7C8CFF"/>
+      </svg>
+    </div>
+    <div class="loader-text">Contact Us</div>
+    <div class="loader-percent" id="loaderPercent">0%</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+  </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <nav id="navbar">
+      <div class="nav-inner">
+        <div class="nav-logo" onclick="navigateTo('home')">
+          <img src="images/logo.png" alt="ToyNova Logo" class="logo-img">
+        </div>
+        <div class="nav-links">
+          <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home">Home</a>
+          <a href="javascript:void(0)" onclick="navigateTo('shop')" data-page="shop">Shop</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories</a>
+          <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+          <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+          <a href="javascript:void(0)" onclick="navigateTo('blog')" data-page="blog">Blog</a>
+        </div>
+        <div class="nav-actions">
+          <div class="nav-search">
+            <i class="fas fa-search"></i>
+            <input class="nav-search-input" type="text" placeholder="Search toys..." autocomplete="off">
+            <div class="search-dropdown" id="searchDropdown"></div>
+          </div>
+          <button class="nav-icon-btn" onclick="navigateTo('wishlist')" aria-label="Wishlist"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCount">0</span></button>
+          <button class="nav-icon-btn" onclick="navigateTo('cart')" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCount">0</span></button>
+          <div class="nav-auth">
+            <button class="nav-login-btn" onclick="navigateTo('login')">Login</button>
+            <button class="nav-signup-btn" onclick="navigateTo('signup')">Sign Up</button>
+          </div>
+        </div>
+        <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+      <a href="javascript:void(0)" onclick="navigateTo('shop')">Shop</a>
+      <a href="javascript:void(0)" onclick="navigateTo('categories')">Categories</a>
+      <a href="javascript:void(0)" onclick="navigateTo('about')">About Us</a>
+      <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+      <a href="javascript:void(0)" onclick="navigateTo('blog')">Blog</a>
+    </div>
+
+    <main style="padding-top:90px">
+      <div id="page-contact" class="page active">
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="text-align:center">
+        <div class="section-label fade-in">Get In Touch</div>
+        <h2 class="section-title fade-in">Contact Us</h2>
+        <p class="section-subtitle fade-in">We're here to help you navigate the galaxy of play.</p>
+      </div>
+      <div class="contact-grid fade-in">
+        <div class="contact-info">
+          <div class="contact-info-card">
+            <div class="contact-info-icon" style="background:rgba(110,123,255,0.1);color:var(--primary)"><i class="fas fa-envelope"></i></div>
+            <div><h4>Email Us</h4><p>isubhanimran@gmail.com</p></div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon" style="background:rgba(0,217,255,0.1);color:var(--secondary)"><i class="fas fa-phone"></i></div>
+            <div><h4>Call Us</h4><p>+92 3182963907</p></div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon" style="background:rgba(168,85,247,0.1);color:var(--accent)"><i class="fas fa-map-marker-alt"></i></div>
+            <div><h4>Location</h4><p>Galaxy of Play, Innovation Sector</p></div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3 style="font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:20px">Send a Message</h3>
+          <form id="contactForm">
+            <div class="form-group mb-3">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" name="fullName" class="form-input" type="text" placeholder="Enter the Name" required aria-required="true" aria-describedby="fullNameError">
+              <div class="field-error" id="fullNameError" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group mb-3">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" class="form-input" type="email" placeholder="Enter the email address" required aria-required="true" aria-describedby="emailError">
+              <div class="field-error" id="emailError" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group mb-3">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" class="form-input" placeholder="Describe your question..." rows="6" required aria-required="true" aria-describedby="messageError messageCounter" minlength="20" maxlength="1000"></textarea>
+              <div class="d-flex justify-content-between mt-1">
+                <div class="field-error" id="messageError" aria-live="polite"></div>
+                <div class="text-muted" id="messageCounter">0 / 1000</div>
+              </div>
+            </div>
+
+            <button id="sendBtn" type="submit" class="btn btn-primary" style="width:100%" disabled>
+              <span class="btn-text">Send Message</span>
+              <span class="btn-spinner d-none" aria-hidden="true"> <i class="fas fa-spinner fa-spin"></i></span>
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="faq-section fade-in" style="margin-top:48px">
+        <h3 class="text-center" style="font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:24px;text-align:center">Frequently Asked Questions</h3>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is ToyNova? <i class="fas fa-chevron-down"></i></div><div class="faq-a"><p>ToyNova is a premium toy marketplace specializing in educational toys, STEM kits, and innovative playthings for young minds.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How long does shipping take? <i class="fas fa-chevron-down"></i></div><div class="faq-a"><p>Standard shipping takes 3-5 business days. Express shipping options are available at checkout.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do you offer international shipping? <i class="fas fa-chevron-down"></i></div><div class="faq-a"><p>Yes! We ship worldwide. International shipping costs are calculated at checkout based on your location.</p></div></div>
+        <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What is your return policy? <i class="fas fa-chevron-down"></i></div><div class="faq-a"><p>We offer a 30-day money-back guarantee on all products. Items must be in original condition.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0">
+          <img src="images/logo.png" alt="ToyNova Logo" width="48" height="48">
+        </div>
+        <p>Discover innovative toys for young minds. We bring you the best educational, creative, and fun toys from premier brands worldwide.</p>
+        <div class="footer-social">
+          <a href="javascript:void(0)" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="javascript:void(0)" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="javascript:void(0)" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="javascript:void(0)" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a onclick="navigateTo('shop')">Featured Toys</a>
+        <a onclick="navigateTo('categories')">Categories</a>
+        <a href="javascript:void(0)">New Arrivals</a>
+        <a href="javascript:void(0)">Best Sellers</a>
+        <a href="javascript:void(0)">Deals & Offers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a onclick="navigateTo('about')">About Us</a>
+        <a onclick="navigateTo('blog')">Blog</a>
+        <a onclick="navigateTo('contact')">Contact</a>
+        <a href="careers.html">Careers</a>
+        <a href="press.html">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="help-center.html">Help Center</a>
+        <a href="shipping.html">Shipping Info</a>
+        <a href="returns-refunds.html">Returns & Refunds</a>
+        <a href="careers.html">Careers</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ToyNova. All rights reserved.</p>
+      <p>Designed with <i class="fas fa-heart" style="color:var(--accent)"></i> for young innovators</p>
+    </div>
+  </div>
+</footer>
+
+    <script src="script.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.12/dist/sweetalert2.all.min.js"></script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function(){
+        const form = document.getElementById('contactForm');
+        const fullName = document.getElementById('fullName');
+        const email = document.getElementById('email');
+        const message = document.getElementById('message');
+        const sendBtn = document.getElementById('sendBtn');
+        const messageCounter = document.getElementById('messageCounter');
+
+        const nameRegex = /^[A-Za-z\s]+$/;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        function setValid(input){
+          input.classList.remove('invalid-field');
+          input.classList.add('valid-field');
+          const err = document.getElementById(input.id + 'Error'); if(err) err.textContent='';
+        }
+        function setInvalid(input, msg){
+          input.classList.remove('valid-field');
+          input.classList.add('invalid-field');
+          const err = document.getElementById(input.id + 'Error'); if(err) err.textContent = msg;
+        }
+
+        function validateName(){
+          const v = fullName.value.trim();
+          if(v.length===0){ setInvalid(fullName,'Full name is required.'); return false }
+          if(!nameRegex.test(v)){ setInvalid(fullName,'Only letters and spaces are allowed.'); return false }
+          setValid(fullName); return true;
+        }
+
+        function validateEmail(){
+          const v = email.value.trim();
+          if(v.length===0){ setInvalid(email,'Email is required.'); return false }
+          if(!emailRegex.test(v)){ setInvalid(email,'Enter a valid email address.'); return false }
+          setValid(email); return true;
+        }
+
+        function validateMessage(){
+          const v = message.value.trim();
+          const len = v.length;
+          messageCounter.textContent = `${len} / 1000`;
+          if(len===0){ setInvalid(message,'Message is required.'); return false }
+          if(len < 20){ setInvalid(message,'Message must be at least 20 characters.'); return false }
+          if(len > 1000){ setInvalid(message,'Message must be 1000 characters or less.'); return false }
+          setValid(message); return true;
+        }
+
+        function updateSendState(){
+          const ok = validateName() && validateEmail() && validateMessage();
+          sendBtn.disabled = !ok;
+        }
+
+        // Live validation
+        fullName.addEventListener('input', ()=>{ validateName(); updateSendState(); });
+        email.addEventListener('input', ()=>{ validateEmail(); updateSendState(); });
+        message.addEventListener('input', ()=>{ validateMessage(); updateSendState(); });
+
+        // initial state
+        updateSendState();
+
+        // Form submit
+        form.addEventListener('submit', function(e){
+          e.preventDefault();
+          const valid = validateName() & validateEmail() & validateMessage();
+          if(!valid){ updateSendState(); const firstInvalid = form.querySelector('.invalid-field'); if(firstInvalid) firstInvalid.focus(); return; }
+
+          // Show spinner
+          sendBtn.disabled = true;
+          sendBtn.querySelector('.btn-text').textContent = 'Sending...';
+          sendBtn.querySelector('.btn-spinner').classList.remove('d-none');
+
+          // Simulate async send
+          setTimeout(()=>{
+            // hide spinner
+            sendBtn.querySelector('.btn-spinner').classList.add('d-none');
+            sendBtn.querySelector('.btn-text').textContent = 'Send Message';
+            sendBtn.disabled = true;
+
+            // success popup
+            Swal.fire({
+              icon: 'success',
+              title: 'Message Sent',
+              text: 'Thanks â€” we received your message and will reply shortly.',
+              timer: 3000,
+              timerProgressBar: true,
+            });
+
+            form.reset();
+            messageCounter.textContent = '0 / 1000';
+            // reset field styles
+            [fullName,email,message].forEach(i=>{ i.classList.remove('valid-field'); i.classList.remove('invalid-field'); const err=document.getElementById(i.id+'Error'); if(err) err.textContent=''; });
+          }, 1100);
+        });
+
+      });
+    </script>
+
+    <!-- Quick Contact Hub -->
+    <div id="quickContactBackdrop" class="quick-contact-backdrop" tabindex="-1" aria-hidden="true"></div>
+    <button id="quickContactToggle" class="quick-contact-button" aria-label="Open ToyNova Quick Contact Hub" type="button">
+      <span class="quick-contact-icon" aria-hidden="true">ðŸ’¬</span>
+    </button>
+
+    <aside id="quickContactPanel" class="quick-contact-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="quickContactTitle">
+      <div class="quick-contact-card">
+        <div class="quick-contact-header">
+          <div>
+            <div class="quick-contact-label">ToyNova Support</div>
+            <h4 id="quickContactTitle">Need help fast?</h4>
+            <div class="quick-contact-status"><span></span>Usually replies within 2 hours.</div>
+          </div>
+          <button id="quickContactClose" class="quick-contact-close" aria-label="Close support hub">âœ•</button>
+        </div>
+
+        <div class="hub-main-grid">
+          <div class="follow-us-column">
+            <div class="follow-profile-card">
+              <div class="follow-profile-top">
+                <div class="follow-profile-badge">ToyNova Support</div>
+                <div class="follow-profile-status"><span></span>Online</div>
+              </div>
+              <h5>Premium support, ready when you are.</h5>
+              <p>Usually replies within 2 hours.</p>
+            </div>
+
+            <div class="follow-social-grid">
+              <a href="https://wa.me/923182963907" target="_blank" rel="noopener" class="contact-option-card whatsapp" aria-label="Chat on WhatsApp">
+                <div class="contact-option-icon"><i class="bi bi-whatsapp"></i></div>
+                <div class="contact-option-copy">
+                  <h5>WhatsApp</h5>
+                  <p>Chat on WhatsApp</p>
+                </div>
+                <span class="contact-card-arrow"><i class="bi bi-arrow-up-right"></i></span>
+              </a>
+              <a href="https://www.instagram.com/subhan_u123?igsh=MWF6c2VqZG83cXRmOQ==" target="_blank" rel="noopener" class="contact-option-card instagram" aria-label="Follow ToyNova on Instagram">
+                <div class="contact-option-icon"><i class="bi bi-instagram"></i></div>
+                <div class="contact-option-copy">
+                  <h5>Instagram</h5>
+                  <p>Follow on Instagram</p>
+                </div>
+                <span class="contact-card-arrow"><i class="bi bi-arrow-up-right"></i></span>
+              </a>
+              <a href="https://www.facebook.com/share/1b4qQP4Mam/" target="_blank" rel="noopener" class="contact-option-card facebook" aria-label="Join ToyNova on Facebook">
+                <div class="contact-option-icon"><i class="bi bi-facebook"></i></div>
+                <div class="contact-option-copy">
+                  <h5>Facebook</h5>
+                  <p>Join our Facebook Community</p>
+                </div>
+                <span class="contact-card-arrow"><i class="bi bi-arrow-up-right"></i></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hub-right-column">
+            <div class="business-hours-card">
+              <div class="hours-title">Business Hours</div>
+              <div class="hours-row"><span>Monday â€“ Friday</span><strong>9:00 AM â€“ 6:00 PM</strong></div>
+              <div class="hours-row"><span>Saturday</span><strong>10:00 AM â€“ 4:00 PM</strong></div>
+              <div class="hours-row"><span>Sunday</span><strong>Closed</strong></div>
+              <div id="currentStatusCard" class="business-status-card">
+                <div class="status-pill" id="statusPill">ðŸŸ¢ Online</div>
+                <p id="statusText">Usually replies within 2 hours.</p>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button type="button" class="quick-action-btn" data-action="email">Send Email</button>
+              <button type="button" class="quick-action-btn" data-action="call">Call Now</button>
+              <button type="button" class="quick-action-btn" data-action="location">View Location</button>
+              <button type="button" class="quick-action-btn copy-action" data-action="copy-email">Copy Email</button>
+              <button type="button" class="quick-action-btn copy-action" data-action="copy-phone">Copy Phone</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <script src="script.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function(){
+        const toggle = document.getElementById('quickContactToggle');
+        const panel = document.getElementById('quickContactPanel');
+        const backdrop = document.getElementById('quickContactBackdrop');
+        const closeBtn = document.getElementById('quickContactClose');
+        const actions = document.querySelectorAll('.quick-action-btn');
+        const statusPill = document.getElementById('statusPill');
+        const statusText = document.getElementById('statusText');
+        const focusableSelector = 'button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])';
+        let firstFocusable = null;
+
+        function showToast(message){
+          const container = document.getElementById('toastContainer');
+          if(!container) return;
+          const toast = document.createElement('div');
+          toast.className = 'toast show';
+          toast.setAttribute('role','status');
+          toast.setAttribute('aria-live','polite');
+          toast.innerHTML = `<i class="bi bi-check2-circle"></i><span>${message}</span>`;
+          container.appendChild(toast);
+          setTimeout(()=>{ toast.classList.add('fade-out'); setTimeout(()=>toast.remove(), 250); }, 2200);
+        }
+
+        function updateStatus(){
+          const now = new Date();
+          const day = now.getDay();
+          const hour = now.getHours();
+          const minute = now.getMinutes();
+          const currentMinutes = (hour * 60) + minute;
+
+          let isOpen = false;
+          if (day >= 1 && day <= 5) {
+            isOpen = currentMinutes >= (9 * 60) && currentMinutes < (18 * 60);
+          } else if (day === 6) {
+            isOpen = currentMinutes >= (10 * 60) && currentMinutes < (16 * 60);
+          }
+
+          if (isOpen) {
+            statusPill.textContent = 'ðŸŸ¢ Online';
+            statusPill.className = 'status-pill open';
+            statusText.textContent = 'Usually replies within 2 hours.';
+          } else {
+            statusPill.textContent = 'ðŸ”´ Offline';
+            statusPill.className = 'status-pill closed';
+            statusText.textContent = 'We\'ll reply during business hours.';
+          }
+        }
+
+        function openHub(){
+          panel.classList.add('open');
+          backdrop.classList.add('open');
+          panel.setAttribute('aria-hidden','false');
+          backdrop.setAttribute('aria-hidden','false');
+          document.body.style.overflow = 'hidden';
+          firstFocusable = panel.querySelector(focusableSelector);
+          if(firstFocusable) firstFocusable.focus();
+        }
+
+        function closeHub(){
+          panel.classList.remove('open');
+          backdrop.classList.remove('open');
+          panel.setAttribute('aria-hidden','true');
+          backdrop.setAttribute('aria-hidden','true');
+          document.body.style.overflow = '';
+          toggle.focus();
+        }
+
+        updateStatus();
+        toggle.addEventListener('click', openHub);
+        closeBtn.addEventListener('click', closeHub);
+        backdrop.addEventListener('click', closeHub);
+
+        document.addEventListener('keydown', function(event){
+          if(event.key === 'Escape' && panel.classList.contains('open')){
+            closeHub();
+          }
+        });
+
+        actions.forEach(button => {
+          button.addEventListener('click', function(){
+            const action = button.dataset.action;
+            if(action === 'email') window.location.href = 'mailto:aptechsubhii@gmail.com?subject=ToyNova%20Support';
+            if(action === 'call') window.location.href = 'tel:+923182963907';
+            if(action === 'location') window.open('https://www.google.com/maps/search/?api=1&query=ToyNova+Innovation+Sector', '_blank');
+            if(action === 'copy-email') {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText('aptechsubhii@gmail.com').then(()=>showToast('Email copied to clipboard.'));
+              } else {
+                showToast('Clipboard is unavailable in this browser.');
+              }
+            }
+            if(action === 'copy-phone') {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText('+923182963907').then(()=>showToast('Phone copied to clipboard.'));
+              } else {
+                showToast('Clipboard is unavailable in this browser.');
+              }
+            }
+          });
+        });
+
+        if (window.location.pathname.includes('contact.html')) {
+          document.querySelectorAll('.copy-action').forEach(btn => btn.style.display = 'flex');
+        } else {
+          document.querySelectorAll('.copy-action').forEach(btn => btn.style.display = 'none');
+        }
+      });
+    </script>
+</body>
+</html>

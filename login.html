@@ -1,0 +1,687 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToyNova â€” Login</title>
+  <meta name="description" content="Login to ToyNova and unlock the galaxy of play.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+
+  <div id="loader">
+    <div class="loader-teddy">
+      <div class="loader-orbit"></div>
+      <div class="loader-orbit2"></div>
+      <svg class="teddy-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="72" rx="34" ry="32" fill="#7C8CFF"/>
+        <ellipse cx="60" cy="72" rx="28" ry="26" fill="#8B9AFF"/>
+        <circle cx="42" cy="36" r="16" fill="#7C8CFF"/>
+        <circle cx="42" cy="36" r="12" fill="#FFB0C8"/>
+        <circle cx="78" cy="36" r="16" fill="#7C8CFF"/>
+        <circle cx="78" cy="36" r="12" fill="#FFB0C8"/>
+        <circle cx="60" cy="52" r="26" fill="#7C8CFF"/>
+        <circle cx="60" cy="52" r="22" fill="#8B9AFF"/>
+        <ellipse cx="50" cy="48" rx="5" ry="5.5" fill="#1E2444">
+          <animate attributeName="ry" values="5.5;0.5;5.5" dur="3s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="70" cy="48" rx="5" ry="5.5" fill="#1E2444">
+          <animate attributeName="ry" values="5.5;0.5;5.5" dur="3s" repeatCount="indefinite"/>
+        </ellipse>
+        <circle cx="52" cy="46" r="2" fill="#fff" opacity="0.8"/>
+        <circle cx="72" cy="46" r="2" fill="#fff" opacity="0.8"/>
+        <ellipse cx="60" cy="56" rx="4" ry="3" fill="#1E2444"/>
+        <path d="M55 60 Q60 65 65 60" stroke="#1E2444" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="44" cy="58" rx="7" ry="5" fill="#FFB0C8" opacity="0.4"/>
+        <ellipse cx="76" cy="58" rx="7" ry="5" fill="#FFB0C8" opacity="0.4"/>
+        <ellipse cx="38" cy="82" rx="10" ry="8" fill="#7C8CFF" transform="rotate(-20 38 82)"/>
+        <ellipse cx="82" cy="82" rx="10" ry="8" fill="#7C8CFF" transform="rotate(20 82 82)"/>
+        <ellipse cx="46" cy="98" rx="12" ry="8" fill="#7C8CFF"/>
+        <ellipse cx="74" cy="98" rx="12" ry="8" fill="#7C8CFF"/>
+      </svg>
+    </div>
+    <div class="loader-text">Login</div>
+    <div class="loader-percent" id="loaderPercent">0%</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo" onclick="navigateTo('home')">
+        <img src="images/logo.png" alt="ToyNova Logo" class="logo-img">
+      </div>
+      <div class="nav-links">
+        <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home">Home</a>
+        <a href="javascript:void(0)" onclick="navigateTo('shop')" data-page="shop">Shop</a>
+        <div class="nav-cat-dropdown">
+          <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories <i class="fas fa-chevron-down" style="font-size:0.6rem;margin-left:4px"></i></a>
+          <div class="nav-cat-menu">
+            <a href="javascript:void(0)" onclick="navigateTo('categories')">Action Figures</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories')">Educational</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories')">Building Sets</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories')">STEM Kits</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories')">Board Games</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories')">Remote Control</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories')">Arts & Crafts</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories')">Outdoor Play</a>
+          </div>
+        </div>
+        <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+        <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+        <a href="javascript:void(0)" onclick="navigateTo('blog')" data-page="blog">Blog</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search">
+          <i class="fas fa-search"></i>
+          <input class="nav-search-input" type="text" placeholder="Search toys..." autocomplete="off">
+          <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+        <button class="nav-icon-btn" onclick="navigateTo('wishlist')" aria-label="Wishlist"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCount">0</span></button>
+        <button class="nav-icon-btn" onclick="navigateTo('cart')" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCount">0</span></button>
+        <div class="nav-auth">
+          <button class="nav-login-btn" onclick="navigateTo('login')">Login</button>
+          <button class="nav-signup-btn" onclick="navigateTo('signup')">Sign Up</button>
+        </div>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-search">
+      <input type="text" placeholder="Search toys...">
+    </div>
+    <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+    <a href="javascript:void(0)" onclick="navigateTo('shop')">Shop</a>
+    <a href="javascript:void(0)" onclick="navigateTo('categories')">Categories</a>
+    <a href="javascript:void(0)" onclick="navigateTo('about')">About Us</a>
+    <a href="javascript:void(0)" onclick="navigateTo('contact')">Contact</a>
+    <a href="javascript:void(0)" onclick="navigateTo('blog')">Blog</a>
+    <div class="mobile-icons">
+      <button class="nav-icon-btn" onclick="navigateTo('wishlist')"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCountMobile">0</span></button>
+      <button class="nav-icon-btn" onclick="navigateTo('cart')"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCountMobile">0</span></button>
+    </div>
+    <div class="mobile-auth">
+      <button class="nav-login-btn" style="flex:1;text-align:center" onclick="navigateTo('login')">Login</button>
+      <button class="nav-signup-btn" style="flex:1;text-align:center" onclick="navigateTo('signup')">Sign Up</button>
+    </div>
+  </div>
+
+  <div id="page-login" class="page active">
+    <div class="auth-page">
+      <div class="auth-left">
+        <div class="auth-left-bg"></div>
+        <div class="auth-left-content">
+          <div class="auth-left-logo">TOYNOVA</div>
+          <h1 class="auth-left-h1">UNLOCK THE GALAXY OF PLAY</h1>
+          <p class="auth-left-p">JOIN OUR INNOVATORS COMMUNITY</p>
+          <div class="auth-left-toys">
+            <div class="auth-toy">ðŸš€</div>
+            <div class="auth-toy">ðŸ§¸</div>
+            <div class="auth-toy">ðŸ¤–</div>
+            <div class="auth-toy">ðŸ¦„</div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-right-inner">
+          <h2>Login to ToyNova</h2>
+          <p class="auth-subtitle">Welcome back! Please enter your details.</p>
+
+          <div class="social-btns">
+            <button class="social-btn" onclick="showToast('Apple login coming soon','error')"><i class="fab fa-apple"></i> Apple</button>
+            <button class="social-btn" onclick="showToast('Google login coming soon','error')"><i class="fab fa-google"></i> Google</button>
+          </div>
+
+          <div class="auth-divider">or login with</div>
+
+          <div class="auth-tabs">
+            <div class="auth-tab active" onclick="switchLoginTab('email',this)">Email</div>
+            <div class="auth-tab" onclick="switchLoginTab('phone',this)">Phone</div>
+          </div>
+
+          <form id="loginForm" onsubmit="return handleLogin(event)">
+            <div id="loginEmailField" class="form-group floating-field">
+              <div class="field-shell">
+                <input class="form-input" type="email" id="loginEmail" placeholder="" oninput="validateLogin()">
+                <label for="loginEmail">Email Address *</label>
+                <span class="field-status" aria-hidden="true"><i class="fas fa-circle"></i></span>
+              </div>
+              <div class="form-error" id="loginEmailErr"><i class="fas fa-exclamation-circle"></i> Email is required</div>
+            </div>
+
+            <div id="loginPhoneField" class="form-group floating-field" style="display:none">
+              <div class="country-select">
+                <select class="form-input country-code" id="loginCountryCode">
+                  <option value="+1">+1 US</option>
+                  <option value="+44">+44 UK</option>
+                  <option value="+92">+92 PK</option>
+                  <option value="+91">+91 IN</option>
+                </select>
+                <div class="field-shell">
+                  <input class="form-input" type="tel" id="loginPhone" placeholder="" oninput="validateLogin()">
+                  <label for="loginPhone">Phone Number *</label>
+                  <span class="field-status" aria-hidden="true"><i class="fas fa-circle"></i></span>
+                </div>
+              </div>
+              <div class="form-error" id="loginPhoneErr"><i class="fas fa-exclamation-circle"></i> Phone is required</div>
+            </div>
+
+            <div class="form-group floating-field">
+              <div class="field-shell">
+                <input class="form-input" type="password" id="loginPassword" placeholder="" oninput="validateLogin()">
+                <label for="loginPassword">Password *</label>
+                <span class="password-toggle" onclick="togglePassword('loginPassword',this)" tabindex="0" role="button" aria-label="Toggle password visibility"><i class="far fa-eye"></i></span>
+                <span class="field-status" aria-hidden="true"><i class="fas fa-circle"></i></span>
+              </div>
+              <div class="form-error" id="loginPasswordErr"><i class="fas fa-exclamation-circle"></i> Password must be 8+ chars with uppercase, lowercase, number and symbol</div>
+            </div>
+
+            <div class="auth-remember">
+              <label><input type="checkbox" id="loginRemember"><span>Remember me</span></label>
+              <a href="javascript:void(0)" onclick="showToast('Reset link sent!','success')">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="auth-submit" id="loginBtn" disabled>
+              <span class="btn-label">Login</span>
+              <span class="btn-loader" aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="auth-switch">Don't have an account? <a href="signup.html" onclick="navigateTo('signup')">Sign Up</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0">
+          <img src="images/logo.png" alt="ToyNova Logo" width="48" height="48">
+        </div>
+        <p>Discover innovative toys for young minds. We bring you the best educational, creative, and fun toys from premier brands worldwide.</p>
+        <div class="footer-social">
+          <a href="javascript:void(0)" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="javascript:void(0)" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="javascript:void(0)" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="javascript:void(0)" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a onclick="navigateTo('shop')">Featured Toys</a>
+        <a onclick="navigateTo('categories')">Categories</a>
+        <a href="javascript:void(0)">New Arrivals</a>
+        <a href="javascript:void(0)">Best Sellers</a>
+        <a href="javascript:void(0)">Deals & Offers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a onclick="navigateTo('about')">About Us</a>
+        <a onclick="navigateTo('blog')">Blog</a>
+        <a onclick="navigateTo('contact')">Contact</a>
+        <a href="careers.html">Careers</a>
+        <a href="press.html">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="help-center.html">Help Center</a>
+        <a href="shipping.html">Shipping Info</a>
+        <a href="returns-refunds.html">Returns & Refunds</a>
+        <a href="careers.html">Careers</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ToyNova. All rights reserved.</p>
+      <p>Designed with <i class="fas fa-heart" style="color:var(--accent)"></i> for young innovators</p>
+    </div>
+  </div>
+</footer>
+
+  <div class="chat-widget">
+    <div class="chat-box" id="chatBox">
+      <div class="chat-header">ToyNova Support <button onclick="toggleChat()" aria-label="Close"><i class="fas fa-times"></i></button></div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg bot">Hello! Welcome to ToyNova support. How can I help you today? ðŸ§¸</div>
+      </div>
+      <div class="chat-input-wrap">
+        <input type="text" placeholder="Type a message..." id="chatInput" onkeypress="if(event.key==='Enter')sendChat()">
+        <button onclick="sendChat()" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+    <button class="chat-toggle" onclick="toggleChat()" aria-label="Open chat"><i class="fas fa-comment-dots"></i></button>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    /* ===== LOADER ===== */
+    let loaderProgress = 0;
+    let loaderInterval = null;
+    let loaderFinished = false;
+
+    function finishLoader() {
+      if (loaderFinished) return;
+      loaderFinished = true;
+      const loader = document.getElementById('loader');
+      const loaderPercent = document.getElementById('loaderPercent');
+      const loaderBar = document.getElementById('loaderBar');
+
+      if (loaderPercent) loaderPercent.textContent = '100%';
+      if (loaderBar) loaderBar.style.width = '100%';
+      if (loader) loader.classList.add('hidden');
+      if (typeof initAnimations === 'function') {
+        initAnimations();
+      }
+    }
+
+    function startLoader() {
+      const loaderPercent = document.getElementById('loaderPercent');
+      const loaderBar = document.getElementById('loaderBar');
+
+      if (!loaderPercent || !loaderBar) {
+        finishLoader();
+        return;
+      }
+
+      loaderInterval = setInterval(() => {
+        loaderProgress += Math.random() * 10 + 4;
+        if (loaderProgress >= 100) {
+          loaderProgress = 100;
+          if (loaderInterval) clearInterval(loaderInterval);
+          loaderPercent.textContent = '100%';
+          loaderBar.style.width = '100%';
+          setTimeout(finishLoader, 250);
+        } else {
+          loaderPercent.textContent = Math.floor(loaderProgress) + '%';
+          loaderBar.style.width = loaderProgress + '%';
+        }
+      }, 180);
+    }
+
+    window.addEventListener('load', () => {
+      if (loaderInterval) clearInterval(loaderInterval);
+      setTimeout(finishLoader, 250);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(finishLoader, 300);
+    });
+
+    startLoader();
+
+    /* ===== STAR CANVAS ===== */
+    const canvas = document.getElementById('starCanvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function initStars() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = [];
+      const count = Math.min(200, Math.floor(canvas.width * canvas.height / 8000));
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.5 + 0.3,
+          speed: Math.random() * 0.3 + 0.05,
+          twinkle: Math.random() * Math.PI * 2,
+          color: Math.random() > 0.8 ? '#00D9FF' : Math.random() > 0.7 ? '#A855F7' : '#ffffff'
+        });
+      }
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        s.twinkle += 0.02;
+        s.y += s.speed;
+        if (s.y > canvas.height) { s.y = 0; s.x = Math.random() * canvas.width; }
+        const opacity = 0.4 + Math.sin(s.twinkle) * 0.4;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = opacity;
+        ctx.fill();
+        if (s.r > 1) {
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * 3, 0, Math.PI * 2);
+          ctx.fillStyle = s.color;
+          ctx.globalAlpha = opacity * 0.1;
+          ctx.fill();
+        }
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(drawStars);
+    }
+
+    initStars();
+    drawStars();
+    window.addEventListener('resize', initStars);
+
+    /* ===== NAVIGATION ===== */
+    function navigateTo(pageId) {
+      const routes = {
+        home: 'index.html',
+        shop: 'index.html?page=shop',
+        categories: 'index.html?page=categories',
+        about: 'index.html?page=about',
+        contact: 'index.html?page=contact',
+        blog: 'index.html?page=blog',
+        login: 'login.html',
+        signup: 'signup.html',
+        cart: 'index.html?page=cart',
+        wishlist: 'index.html?page=wishlist',
+        checkout: 'index.html?page=checkout'
+      };
+
+      const target = routes[pageId] || 'index.html';
+      window.location.href = target;
+    }
+
+    /* ===== NAVBAR ===== */
+    function initNavbarScroll() {
+      const navbar = document.getElementById('navbar');
+      if (!navbar) return;
+
+      let lastScrollTop = 0;
+
+      const handleNavbarScroll = () => {
+        const currentScrollTop = window.scrollY || 0;
+        const shouldHide = currentScrollTop > 80 && currentScrollTop > lastScrollTop;
+
+        navbar.classList.toggle('scrolled', currentScrollTop > 60);
+        navbar.classList.toggle('nav-hidden', shouldHide);
+        lastScrollTop = currentScrollTop <= 0 ? 0 : currentScrollTop;
+      };
+
+      window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+      handleNavbarScroll();
+    }
+
+    initNavbarScroll();
+
+    /* ===== MOBILE MENU ===== */
+    function toggleMobile() {
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (hamburger) hamburger.classList.toggle('active');
+      if (mobileMenu) mobileMenu.classList.toggle('open');
+    }
+
+    /* ===== TOAST ===== */
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${msg}`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(40px)';
+        setTimeout(() => toast.remove(), 400);
+      }, 3000);
+    }
+
+    /* ===== CHAT WIDGET ===== */
+    function toggleChat() {
+      const chatBox = document.getElementById('chatBox');
+      if (chatBox) chatBox.classList.toggle('open');
+    }
+
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+      const messages = document.getElementById('chatMessages');
+      messages.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+      setTimeout(() => {
+        const responses = [
+          "That's a great question! Let me help you with that. ðŸ§¸",
+          "We have amazing toys in that category! Check our shop page.",
+          "Our team will get back to you with more details soon!",
+          "Yes, we offer free shipping on orders over $50! ðŸš€",
+          "I'd be happy to help you find the perfect toy!"
+        ];
+        messages.innerHTML += `<div class="chat-msg bot">${responses[Math.floor(Math.random() * responses.length)]}</div>`;
+        messages.scrollTop = messages.scrollHeight;
+      }, 1000);
+    }
+
+    const searchToys = window.PRODUCTS || window.toys || [];
+
+    function updateSearchResults(query) {
+      const dropdown = document.getElementById('searchDropdown');
+      const normalized = query.trim().toLowerCase();
+      if (!normalized) {
+        dropdown.innerHTML = '';
+        dropdown.classList.remove('active');
+        return;
+      }
+      const results = searchToys.filter(toy => `${toy.title} ${toy.cat || toy.category}`.toLowerCase().includes(normalized)).slice(0, 4);
+      if (!results.length) {
+        dropdown.innerHTML = '<div class="search-item" style="color:var(--text-muted)"><div><h4>No products found</h4></div></div>';
+      } else {
+        dropdown.innerHTML = results.map(toy => `
+          <button class="search-item" type="button" onclick="selectSearchResult('${toy.title}')">
+            <img src="${toy.image || toy.img || 'images/cryo.avif'}" alt="${toy.title}">
+            <div>
+              <h4>${toy.title}</h4>
+              <p>PKR ${(toy.price * 278).toLocaleString()} · ${toy.cat || toy.category}</p>
+            </div>
+          </button>
+        `).join('');
+      }
+      dropdown.classList.add('active');
+    }
+
+    function selectSearchResult(title) {
+      const input = document.querySelector('.nav-search-input');
+      if (input) input.value = title;
+      sessionStorage.setItem('toynovaSearchQuery', title);
+      window.location.href = 'index.html?page=shop';
+    }
+
+    /* ===== AUTH VALIDATION ===== */
+    function switchLoginTab(tab, btn) {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      if (tab === 'email') {
+        document.getElementById('loginEmailField').style.display = 'block';
+        document.getElementById('loginPhoneField').style.display = 'none';
+      } else {
+        document.getElementById('loginEmailField').style.display = 'none';
+        document.getElementById('loginPhoneField').style.display = 'block';
+      }
+      validateLogin();
+    }
+
+    function validateLogin() {
+      let valid = true;
+      const emailField = document.getElementById('loginEmailField');
+      const phoneField = document.getElementById('loginPhoneField');
+
+      if (emailField.style.display !== 'none') {
+        const email = document.getElementById('loginEmail').value;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email) { valid = false; document.getElementById('loginEmailErr').classList.remove('show'); }
+        else if (!emailRegex.test(email)) { valid = false; document.getElementById('loginEmailErr').classList.add('show'); }
+        else { document.getElementById('loginEmailErr').classList.remove('show'); }
+      } else {
+        const phone = document.getElementById('loginPhone').value;
+        const phoneRegex = /^\d{10,}$/;
+        if (!phone) { valid = false; document.getElementById('loginPhoneErr').classList.remove('show'); }
+        else if (!phoneRegex.test(phone)) { valid = false; document.getElementById('loginPhoneErr').classList.add('show'); }
+        else { document.getElementById('loginPhoneErr').classList.remove('show'); }
+      }
+
+      const password = document.getElementById('loginPassword').value;
+      const pwRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+      if (!password) { valid = false; document.getElementById('loginPasswordErr').classList.remove('show'); }
+      else if (!pwRegex.test(password)) { valid = false; document.getElementById('loginPasswordErr').classList.add('show'); }
+      else { document.getElementById('loginPasswordErr').classList.remove('show'); }
+
+      document.getElementById('loginBtn').disabled = !valid;
+      return valid;
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      if (validateLogin()) {
+        showToast('Login successful! Welcome back. ðŸš€', 'success');
+        setTimeout(() => navigateTo('home'), 1500);
+      }
+      return false;
+    }
+
+    function togglePassword(id, btn) {
+      const input = document.getElementById(id);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    /* ===== HERO ANIMATIONS ===== */
+    gsap.registerPlugin(ScrollTrigger);
+
+    function initHeroAnimations() {
+      function animateCounter() {
+        const counters = document.querySelectorAll('.hero-stat-num[data-target]');
+        counters.forEach(counter => {
+          const target = parseInt(counter.getAttribute('data-target'));
+          gsap.to(counter, {
+            textContent: target,
+            duration: 2.5,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.hero-stats-row',
+              start: 'top 80%',
+              once: true
+            },
+            onUpdate: function() {
+              counter.textContent = Math.floor(this.progress() * target);
+            }
+          });
+        });
+      }
+
+      function heroParallax() {
+        const heroVisual = document.querySelector('.hero-visual');
+        if (!heroVisual) return;
+
+        document.addEventListener('mousemove', (e) => {
+          const mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          const mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+
+          gsap.to(heroVisual, {
+            x: mouseX * 20,
+            y: mouseY * 15,
+            duration: 0.5,
+            overwrite: 'auto'
+          });
+        });
+      }
+
+      function floatingElements() {
+        const elements = document.querySelectorAll('.hero-float-element');
+        elements.forEach(el => {
+          const randomDelay = Math.random() * 0.5;
+          gsap.to(el, {
+            y: -10,
+            duration: 2 + Math.random(),
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: randomDelay
+          });
+        });
+      }
+
+      function rotatingCircles() {
+        const circles = document.querySelectorAll('.hero-glow-circle');
+        circles.forEach((circle, i) => {
+          gsap.to(circle, {
+            rotation: 360,
+            duration: 20 + i * 5,
+            repeat: -1,
+            ease: 'none',
+            transformOrigin: '50% 50%'
+          });
+        });
+      }
+
+      function scrollIndicator() {
+        const indicator = document.querySelector('.hero-scroll-indicator');
+        if (!indicator) return;
+
+        gsap.to(indicator, {
+          opacity: 0.3,
+          y: 10,
+          duration: 1.5,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      }
+
+      animateCounter();
+      heroParallax();
+      floatingElements();
+      rotatingCircles();
+      scrollIndicator();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+      navLinks.forEach(link => link.classList.remove('active'));
+      const currentPath = window.location.pathname.split('/').pop();
+      if (currentPath === 'login.html') {
+        document.querySelector('.nav-links a[data-page="home"]')?.classList.add('active');
+      }
+      document.querySelectorAll('.nav-search-input').forEach(input => {
+        input.addEventListener('input', (e) => updateSearchResults(e.target.value));
+        input.addEventListener('focus', () => updateSearchResults(input.value));
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (input.value.trim()) {
+              selectSearchResult(input.value);
+            }
+          }
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-search')) {
+          document.getElementById('searchDropdown')?.classList.remove('active');
+        }
+      });
+      initHeroAnimations();
+    });
+  </script>
+</body>
+</html>
+

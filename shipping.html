@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipping Information | ToyNova</title>
+  <meta name="description" content="ToyNova shipping information, delivery coverage, packaging promise, and support details for safe and fast delivery across Pakistan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <canvas id="starCanvas"></canvas>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo" onclick="navigateTo('home')">
+        <img src="images/logo.png" alt="ToyNova Logo" class="logo-img">
+      </div>
+      <div class="nav-links">
+        <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home">Home</a>
+        <a href="javascript:void(0)" onclick="navigateTo('shop')" data-page="shop">Shop</a>
+        <div class="nav-cat-dropdown">
+          <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories <i class="fas fa-chevron-down nav-caret"></i></a>
+          <div class="nav-cat-menu">
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Action Figures')">Action Figures</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Educational')">Educational</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Building Sets')">Building Sets</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'STEM Kits')">STEM Kits</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Board Games')">Board Games</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Remote Control')">Remote Control</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Arts & Crafts')">Arts & Crafts</a>
+            <a href="javascript:void(0)" onclick="navigateTo('categories', 'Outdoor Play')">Outdoor Play</a>
+          </div>
+        </div>
+        <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+        <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+        <a href="javascript:void(0)" onclick="navigateTo('blog')" data-page="blog">Blog</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search">
+          <i class="fas fa-search"></i>
+          <input class="nav-search-input" type="text" placeholder="Search toys..." autocomplete="off">
+          <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+        <button class="nav-icon-btn" onclick="navigateTo('wishlist')" aria-label="Wishlist"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCount">0</span></button>
+        <button class="nav-icon-btn" onclick="navigateTo('cart')" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCount">0</span></button>
+        <div class="nav-auth">
+          <button class="nav-login-btn" onclick="navigateTo('login')">Login</button>
+          <button class="nav-signup-btn" onclick="navigateTo('signup')">Sign Up</button>
+        </div>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-search">
+      <input type="text" placeholder="Search toys...">
+    </div>
+    <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home">Home</a>
+    <a href="javascript:void(0)" onclick="navigateTo('shop')" data-page="shop">Shop</a>
+    <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories</a>
+    <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+    <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+    <a href="javascript:void(0)" onclick="javascript:void(0)" data-page="blog">Blog</a>
+    <div class="mobile-icons">
+      <button class="nav-icon-btn" onclick="navigateTo('wishlist')"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCountMobile">0</span></button>
+      <button class="nav-icon-btn" onclick="navigateTo('cart')"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCountMobile">0</span></button>
+    </div>
+    <div class="mobile-auth">
+      <button class="nav-login-btn" onclick="navigateTo('login')">Login</button>
+      <button class="nav-signup-btn" onclick="navigateTo('signup')">Sign Up</button>
+    </div>
+  </div>
+
+  <div class="reading-progress" aria-hidden="true">
+    <span id="readingProgressBar"></span>
+  </div>
+  <a class="back-to-top" id="backToTop" href="#top" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <main class="shipping-page">
+    <section class="shipping-hero" aria-labelledby="shipping-title">
+      <div class="shipping-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="container">
+        <div class="shipping-hero-inner reveal fade-in">
+          <div class="shipping-badge">
+            <i class="fas fa-truck-fast"></i>
+            Shipping Information
+          </div>
+          <div class="shipping-meta-row">
+            <span class="reading-time-badge"><i class="far fa-clock"></i> 4 min read</span>
+            <span class="status-pill"><i class="fas fa-circle"></i> Usually on time</span>
+          </div>
+          <h1 id="shipping-title">Shipping Information</h1>
+          <p>Everything you need to know about ToyNova's shipping, delivery, and order processing from checkout to doorstep.</p>
+          <nav class="privacy-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Shipping Information</span>
+          </nav>
+          <div class="shipping-hero-actions">
+            <a class="btn btn-primary" href="#rates">View Shipping Rates</a>
+            <a class="btn btn-secondary" href="#faq">Read FAQs</a>
+            <button class="btn btn-secondary print-btn" type="button">Print Shipping Policy</button>
+            <a class="btn btn-secondary" href="shipping.html" download="shipping-information.html">Download Shipping Info</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shipping-content" aria-label="Shipping overview">
+      <div class="container">
+        <div class="shipping-overview-grid reveal fade-in">
+          <div class="toc-card">
+            <p class="section-label">Quick Navigation</p>
+            <h2>Jump to a section</h2>
+            <ul>
+              <li><a href="#timeline">Shipping Timeline</a></li>
+              <li><a href="#details">Shipping Details</a></li>
+              <li><a href="#rates">Rates & Delivery</a></li>
+              <li><a href="#coverage">Coverage Areas</a></li>
+              <li><a href="#faq">FAQs</a></li>
+              <li><a href="#support">Need Help?</a></li>
+            </ul>
+          </div>
+          <div class="shipping-summary-card">
+            <p class="section-label">What to expect</p>
+            <h2>Reliable delivery with real-time care</h2>
+            <p>ToyNova combines fast order processing, secure packaging, and friendly support so every toy arrives ready to delight.</p>
+            <div class="shipping-summary-pill-row">
+              <span class="summary-pill">Nationwide Delivery</span>
+              <span class="summary-pill">Secure Packaging</span>
+              <span class="summary-pill">Tracking Included</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="section-shell reveal fade-in" id="timeline" aria-labelledby="timeline-title">
+          <div class="section-heading">
+            <p class="section-label">Shipping Journey</p>
+            <h2 id="timeline-title">From checkout to your doorstep</h2>
+          </div>
+          <div class="shipping-timeline">
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-check-circle"></i></div>
+              <h3>Order Confirmed</h3>
+              <p>Your order is verified and payment is confirmed instantly.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-box-open"></i></div>
+              <h3>Preparing Your Order</h3>
+              <p>We pick and prepare the selected toys with care.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-shield-alt"></i></div>
+              <h3>Quality Check</h3>
+              <p>Every order is reviewed to ensure it meets our standards.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-cube"></i></div>
+              <h3>Packed Securely</h3>
+              <p>We use protective materials that keep items safe.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-truck"></i></div>
+              <h3>Shipped</h3>
+              <p>Your package is dispatched to the nearest delivery hub.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-location-dot"></i></div>
+              <h3>Out For Delivery</h3>
+              <p>Your parcel is on the final route to your address.</p>
+            </div>
+            <div class="timeline-step">
+              <div class="timeline-icon"><i class="fas fa-gift"></i></div>
+              <h3>Delivered</h3>
+              <p>Enjoy your order and feel free to reach out for support.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" id="details" aria-labelledby="details-title">
+          <div class="section-heading">
+            <p class="section-label">Shipping Details</p>
+            <h2 id="details-title">Everything covered for a smooth delivery</h2>
+          </div>
+          <div class="shipping-cards-grid">
+            <article class="shipping-card">
+              <div class="shipping-card-icon"><i class="fas fa-clock"></i></div>
+              <h3>Processing Time</h3>
+              <p>1-2 Business Days</p>
+            </article>
+            <article class="shipping-card">
+              <div class="shipping-card-icon"><i class="fas fa-calendar-day"></i></div>
+              <h3>Delivery Time</h3>
+              <p>3-7 Business Days</p>
+            </article>
+            <article class="shipping-card">
+              <div class="shipping-card-icon"><i class="fas fa-map-marked-alt"></i></div>
+              <h3>Shipping Coverage</h3>
+              <p>Nationwide Delivery Across Pakistan</p>
+            </article>
+            <article class="shipping-card">
+              <div class="shipping-card-icon"><i class="fas fa-box"></i></div>
+              <h3>Packaging</h3>
+              <p>Secure & Kid-Friendly Packaging</p>
+            </article>
+            <article class="shipping-card">
+              <div class="shipping-card-icon"><i class="fas fa-route"></i></div>
+              <h3>Order Tracking</h3>
+              <p>Tracking Available After Dispatch</p>
+            </article>
+            <article class="shipping-card">
+              <div class="shipping-card-icon"><i class="fas fa-headset"></i></div>
+              <h3>Customer Support</h3>
+              <p>Available Monday – Friday<br>9:00 AM – 6:00 PM</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" id="rates" aria-labelledby="rates-title">
+          <div class="section-heading">
+            <p class="section-label">Shipping Rates</p>
+            <h2 id="rates-title">Flexible delivery options for every order</h2>
+          </div>
+          <div class="pricing-table-wrap">
+            <div class="pricing-table">
+              <div class="pricing-row pricing-head">
+                <span>Service</span>
+                <span>Cost</span>
+                <span>Estimated Time</span>
+              </div>
+              <div class="pricing-row">
+                <span>Standard Delivery</span>
+                <span>Rs. 250</span>
+                <span>3–7 Days</span>
+              </div>
+              <div class="pricing-row">
+                <span>Free Shipping</span>
+                <span>Free</span>
+                <span>Orders Above Rs. 5,000</span>
+              </div>
+              <div class="pricing-row">
+                <span>Express Delivery</span>
+                <span>Coming Soon</span>
+                <span>Priority Dispatch</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" id="coverage" aria-labelledby="coverage-title">
+          <div class="section-heading">
+            <p class="section-label">Delivery Coverage</p>
+            <h2 id="coverage-title">Where we deliver</h2>
+          </div>
+          <div class="coverage-grid">
+            <div class="coverage-card">Punjab</div>
+            <div class="coverage-card">Sindh</div>
+            <div class="coverage-card">KPK</div>
+            <div class="coverage-card">Balochistan</div>
+            <div class="coverage-card">Islamabad</div>
+            <div class="coverage-card">Gilgit Baltistan</div>
+            <div class="coverage-card">Azad Kashmir</div>
+          </div>
+          <p class="coverage-note">Remote areas may require additional delivery time.</p>
+        </section>
+
+        <section class="section-shell reveal fade-in" aria-labelledby="promise-title">
+          <div class="section-heading">
+            <p class="section-label">Packaging Promise</p>
+            <h2 id="promise-title">Prepared with care and protection</h2>
+          </div>
+          <div class="promise-grid">
+            <article class="promise-card shipping-promise-card">
+              <div class="shipping-card-icon"><i class="fas fa-lock"></i></div>
+              <h3>Safe Packaging</h3>
+              <p>Items are wrapped carefully for secure transport.</p>
+            </article>
+            <article class="promise-card shipping-promise-card">
+              <div class="shipping-card-icon"><i class="fas fa-shield-virus"></i></div>
+              <h3>Damage Protection</h3>
+              <p>We use protective layers to reduce movement and impact.</p>
+            </article>
+            <article class="promise-card shipping-promise-card">
+              <div class="shipping-card-icon"><i class="fas fa-leaf"></i></div>
+              <h3>Eco-Friendly Materials</h3>
+              <p>Thoughtful packing choices that support sustainability.</p>
+            </article>
+            <article class="promise-card shipping-promise-card">
+              <div class="shipping-card-icon"><i class="fas fa-hands-helping"></i></div>
+              <h3>Secure Handling</h3>
+              <p>Every package is treated with care from dispatch to delivery.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" id="faq" aria-labelledby="faq-title">
+          <div class="section-heading">
+            <p class="section-label">Frequently Asked Questions</p>
+            <h2 id="faq-title">Common shipping questions</h2>
+          </div>
+          <div class="faq-stack">
+            <details class="faq-item shipping-faq-item" open>
+              <summary>How long does shipping take?</summary>
+              <p>Most orders are processed within 1-2 business days and delivered in 3-7 business days depending on your location.</p>
+            </details>
+            <details class="faq-item shipping-faq-item">
+              <summary>Can I track my order?</summary>
+              <p>Yes. Tracking is shared after the package has been dispatched.</p>
+            </details>
+            <details class="faq-item shipping-faq-item">
+              <summary>Do you ship across Pakistan?</summary>
+              <p>Yes. We deliver to all major cities and most towns across Pakistan.</p>
+            </details>
+            <details class="faq-item shipping-faq-item">
+              <summary>What happens if my package is delayed?</summary>
+              <p>In rare cases, delays may happen. Contact our support team and we will help resolve the issue quickly.</p>
+            </details>
+            <details class="faq-item shipping-faq-item">
+              <summary>Can I change my shipping address?</summary>
+              <p>Address changes are possible before dispatch. Please contact support as soon as possible.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" id="support" aria-labelledby="support-title">
+          <div class="support-cta-card">
+            <div>
+              <p class="section-label">Need Shipping Help?</p>
+              <h2 id="support-title">Our team is here to help</h2>
+              <p>Need a quick update or help with your order? Reach out to our support team and we’ll respond as soon as possible.</p>
+              <div class="support-avail-badge"><i class="fas fa-circle"></i> Usually responds within 24 Hours</div>
+            </div>
+            <div class="support-actions">
+              <a class="btn btn-primary" href="contact.html">Contact Us</a>
+              <a class="btn btn-secondary" href="mailto:aptechsubhii@gmail.com">Send Email</a>
+              <a class="btn btn-secondary" href="tel:+923182963907">Call Now</a>
+              <a class="btn btn-secondary" href="https://wa.me/923182963907" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+            <div class="support-contact-list">
+              <p><i class="fas fa-envelope"></i> aptechsubhii@gmail.com</p>
+              <p><i class="fas fa-phone"></i> 03182963907</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-shell reveal fade-in" aria-labelledby="cta-title">
+          <div class="shipping-cta-card">
+            <p class="section-label">Start Shopping</p>
+            <h2 id="cta-title">Ready To Start Shopping?</h2>
+            <p>Explore the ToyNova catalog and get your next favorite toy delivered safely.</p>
+            <div class="privacy-actions">
+              <a class="btn btn-primary" href="shop.html">Browse Toys</a>
+              <a class="btn btn-secondary" href="shop.html">Go To Shop</a>
+              <a class="btn btn-secondary" href="index.html">Return Home</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo footer-logo">
+            <img src="images/logo.png" alt="ToyNova Logo" width="48" height="48">
+          </div>
+          <p>Discover innovative toys for young minds. We bring you the best educational, creative, and fun toys from premier brands worldwide.</p>
+          <div class="footer-social">
+            <a href="javascript:void(0)" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="javascript:void(0)" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="javascript:void(0)" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="javascript:void(0)" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a onclick="navigateTo('shop')">Featured Toys</a>
+          <a onclick="navigateTo('categories')">Categories</a>
+          <a href="javascript:void(0)">New Arrivals</a>
+          <a href="javascript:void(0)">Best Sellers</a>
+          <a href="javascript:void(0)">Deals & Offers</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a onclick="navigateTo('about')">About Us</a>
+          <a onclick="navigateTo('blog')">Blog</a>
+          <a onclick="navigateTo('contact')">Contact</a>
+          <a href="careers.html">Careers</a>
+          <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="help-center.html">Help Center</a>
+          <a href="shipping.html">Shipping Info</a>
+          <a href="returns-refunds.html">Returns & Refunds</a>
+          <a href="careers.html">Careers</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ToyNova. All rights reserved.</p>
+        <p>Designed with <i class="fas fa-heart footer-heart"></i> for young innovators</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="shipping.js"></script>
+</body>
+</html>

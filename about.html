@@ -1,0 +1,388 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+  <!-- Bootstrap 5 (CSS only for components used) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+
+  <div id="loader">
+    <div class="loader-teddy">
+      <div class="loader-orbit"></div>
+      <div class="loader-orbit2"></div>
+      <svg class="teddy-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="60" cy="72" rx="34" ry="32" fill="#7C8CFF"/>
+        <ellipse cx="60" cy="72" rx="28" ry="26" fill="#8B9AFF"/>
+        <circle cx="42" cy="36" r="16" fill="#7C8CFF"/>
+        <circle cx="42" cy="36" r="12" fill="#FFB0C8"/>
+        <circle cx="78" cy="36" r="16" fill="#7C8CFF"/>
+        <circle cx="78" cy="36" r="12" fill="#FFB0C8"/>
+        <circle cx="60" cy="52" r="26" fill="#7C8CFF"/>
+        <circle cx="60" cy="52" r="22" fill="#8B9AFF"/>
+        <ellipse cx="50" cy="48" rx="5" ry="5.5" fill="#1E2444">
+          <animate attributeName="ry" values="5.5;0.5;5.5" dur="3s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse cx="70" cy="48" rx="5" ry="5.5" fill="#1E2444">
+          <animate attributeName="ry" values="5.5;0.5;5.5" dur="3s" repeatCount="indefinite"/>
+        </ellipse>
+        <circle cx="52" cy="46" r="2" fill="#fff" opacity="0.8"/>
+        <circle cx="72" cy="46" r="2" fill="#fff" opacity="0.8"/>
+        <ellipse cx="60" cy="56" rx="4" ry="3" fill="#1E2444"/>
+        <path d="M55 60 Q60 65 65 60" stroke="#1E2444" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="44" cy="58" rx="7" ry="5" fill="#FFB0C8" opacity="0.4"/>
+        <ellipse cx="76" cy="58" rx="7" ry="5" fill="#FFB0C8" opacity="0.4"/>
+        <ellipse cx="38" cy="82" rx="10" ry="8" fill="#7C8CFF" transform="rotate(-20 38 82)"/>
+        <ellipse cx="82" cy="82" rx="10" ry="8" fill="#7C8CFF" transform="rotate(20 82 82)"/>
+        <ellipse cx="46" cy="98" rx="12" ry="8" fill="#7C8CFF"/>
+        <ellipse cx="74" cy="98" rx="12" ry="8" fill="#7C8CFF"/>
+      </svg>
+    </div>
+    <div class="loader-text">About Us</div>
+    <div class="loader-percent" id="loaderPercent">0%</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+  </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <nav id="navbar">
+      <div class="nav-inner">
+        <div class="nav-logo" onclick="navigateTo('home')">
+          <img src="images/logo.png" alt="ToyNova Logo" class="logo-img">
+        </div>
+        <div class="nav-links">
+          <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home">Home</a>
+          <a href="javascript:void(0)" onclick="navigateTo('shop')" data-page="shop">Shop</a>
+          <a href="javascript:void(0)" onclick="navigateTo('categories')" data-page="categories">Categories</a>
+          <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+          <a href="javascript:void(0)" onclick="navigateTo('contact')" data-page="contact">Contact</a>
+          <a href="javascript:void(0)" onclick="navigateTo('blog')" data-page="blog">Blog</a>
+        </div>
+        <div class="nav-actions">
+          <div class="nav-search">
+            <i class="fas fa-search"></i>
+            <input class="nav-search-input" type="text" placeholder="Search toys..." autocomplete="off">
+            <div class="search-dropdown" id="searchDropdown"></div>
+          </div>
+          <button class="nav-icon-btn" onclick="navigateTo('wishlist')" aria-label="Wishlist"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCount">0</span></button>
+          <button class="nav-icon-btn" onclick="navigateTo('cart')" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCount">0</span></button>
+          <div class="nav-auth">
+            <button class="nav-login-btn" onclick="navigateTo('login')">Login</button>
+            <button class="nav-signup-btn" onclick="navigateTo('signup')">Sign Up</button>
+          </div>
+        </div>
+        <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+      <a href="javascript:void(0)" onclick="navigateTo('shop')">Shop</a>
+      <a href="javascript:void(0)" onclick="navigateTo('categories')">Categories</a>
+      <a href="javascript:void(0)" onclick="navigateTo('about')" data-page="about">About Us</a>
+      <a href="javascript:void(0)" onclick="navigateTo('contact')">Contact</a>
+      <a href="javascript:void(0)" onclick="navigateTo('blog')">Blog</a>
+    </div>
+
+    <main style="padding-top:90px">
+      <div id="page-about" class="page active">
+  <section class="section">
+    <div class="container">
+      <div class="text-center" style="text-align:center">
+        <div class="section-label fade-in">About Us</div>
+        <h2 class="section-title fade-in">Building the Future of Play</h2>
+        <p class="section-subtitle fade-in">ToyNova creates innovative educational toys that spark creativity,develop problem-solving skills, and make learning exciting for children
+around the world.</p>
+      </div>
+      <div class="about-grid">
+        <article class="about-card premium fade-in" aria-labelledby="vision-title">
+          <div class="about-card-inner">
+            <div class="icon-wrap" aria-hidden="true">
+              <!-- Eye icon (Vision) -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+                <path d="M12 5C7 5 3.3 8.11 2 12c1.3 3.89 5 7 10 7s8.7-3.11 10-7c-1.3-3.89-5-7-10-7z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3" fill="currentColor" />
+              </svg>
+            </div>
+            <header>
+              <h3 id="vision-title">Our Vision</h3>
+            </header>
+            <p>We imagine a world where play and learning are one: premium toys that spark curiosity, grow essential skills, and make discovery joyful for every child.</p>
+            <ul class="about-features" aria-hidden="false">
+              <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Child-first product design</span></li>
+              <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Research-backed learning</span></li>
+              <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sustainable packaging</span></li>
+            </ul>
+            <a class="about-link" href="#" data-drawer-target="vision">Explore Vision â†’</a>
+          </div>
+        </article>
+
+        <article class="about-card premium fade-in" aria-labelledby="mission-title">
+          <div class="about-card-inner">
+            <div class="icon-wrap" aria-hidden="true">
+              <!-- Target icon (Mission) -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="12" cy="12" r="1" fill="currentColor" />
+              </svg>
+            </div>
+            <header>
+              <h3 id="mission-title">Our Mission</h3>
+            </header>
+            <p>To bridge play and education by delivering thoughtfully designed toys and STEM kits that nurture problem solving and creative thinking across ages.</p>
+            <ul class="about-features">
+              <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hands-on learning focus</span></li>
+              <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Accessible pricing</span></li>
+              <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Global distribution</span></li>
+            </ul>
+            <a class="about-link" href="#" data-drawer-target="mission">Explore Mission â†’</a>
+          </div>
+        </article>
+
+        <article class="about-card premium fade-in" aria-labelledby="values-title">
+          <div class="about-card-inner">
+            <div class="icon-wrap" aria-hidden="true">
+              <!-- Gem icon (Values) -->
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+                <path d="M6 3h12l3 6-9 12L3 9l3-6z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M12 15l4-6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <header>
+              <h3 id="values-title">Our Values</h3>
+            </header>
+            <p>Quality, safety, and educational impact guide every choice we make â€” from materials to curriculum-aligned play experiences.</p>
+            <ul class="about-features">
+              <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Safety first</span></li>
+              <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ethical sourcing</span></li>
+              <li><svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Long-lasting quality</span></li>
+            </ul>
+            <a class="about-link" href="#" data-drawer-target="values">Explore Values â†’</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0">
+          <img src="images/logo.png" alt="ToyNova Logo" width="48" height="48">
+        </div>
+        <p>Discover innovative toys for young minds. We bring you the best educational, creative, and fun toys from premier brands worldwide.</p>
+        <div class="footer-social">
+          <a href="javascript:void(0)" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="javascript:void(0)" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="javascript:void(0)" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="javascript:void(0)" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a onclick="navigateTo('shop')">Featured Toys</a>
+        <a onclick="navigateTo('categories')">Categories</a>
+        <a href="javascript:void(0)">New Arrivals</a>
+        <a href="javascript:void(0)">Best Sellers</a>
+        <a href="javascript:void(0)">Deals & Offers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a onclick="navigateTo('about')">About Us</a>
+        <a onclick="navigateTo('blog')">Blog</a>
+        <a onclick="navigateTo('contact')">Contact</a>
+        <a href="careers.html">Careers</a>
+        <a href="press.html">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="help-center.html">Help Center</a>
+        <a href="shipping.html">Shipping Info</a>
+        <a href="returns-refunds.html">Returns & Refunds</a>
+        <a href="careers.html">Careers</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ToyNova. All rights reserved.</p>
+      <p>Designed with <i class="fas fa-heart" style="color:var(--accent)"></i> for young innovators</p>
+    </div>
+  </div>
+</footer>
+
+    <!-- Slide Drawer: replaces Bootstrap modals -->
+    <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside id="sideDrawer" class="side-drawer" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="drawer-inner">
+        <header class="drawer-header">
+          <div class="drawer-top-row">
+            <div id="drawerLabel" class="drawer-label">Category</div>
+            <button class="drawer-close" aria-label="Close drawer">âœ•</button>
+          </div>
+          <div class="drawer-head">
+            <div class="drawer-icon" id="drawerIcon" aria-hidden="true"></div>
+            <div class="drawer-title-wrap">
+              <h3 id="drawerTitle">Title</h3>
+            </div>
+          </div>
+        </header>
+
+        <div class="drawer-body" id="drawerBody">
+          <p class="drawer-desc" id="drawerDesc"></p>
+
+          <section class="drawer-section">
+            <h5>Key Objectives</h5>
+            <div id="drawerObjectives" class="objectives-grid"></div>
+          </section>
+
+          <section class="drawer-section">
+            <h5>Benefits</h5>
+            <div id="drawerBenefits" class="benefits-list"></div>
+          </section>
+
+          <section class="drawer-section">
+            <h5>Why It Matters</h5>
+            <div id="drawerWhy" class="why-box"></div>
+          </section>
+        </div>
+
+        <footer class="drawer-footer">
+          <button class="btn btn-outline-light drawer-action-close">â† Close</button>
+          <button class="btn btn-cta drawer-action-explore">Explore Products â†’</button>
+        </footer>
+      </div>
+    </aside>
+
+    <script>
+      (function(){
+        // mouse-follow glow for cards
+        const cards = document.querySelectorAll('.about-card.premium');
+        cards.forEach(card => {
+          card.style.setProperty('--mx', '50%');
+          card.style.setProperty('--my', '50%');
+          card.addEventListener('mousemove', (e)=>{
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty('--mx', x + '%');
+            card.style.setProperty('--my', y + '%');
+          });
+          card.addEventListener('mouseleave', ()=>{
+            card.style.setProperty('--mx', '50%');
+            card.style.setProperty('--my', '50%');
+          });
+        });
+
+        // Drawer logic
+        const drawer = document.getElementById('sideDrawer');
+        const backdrop = document.getElementById('drawerBackdrop');
+        const closeButtons = document.querySelectorAll('.drawer-close, .drawer-action-close');
+        const exploreBtn = document.querySelector('.drawer-action-explore');
+
+        const contentMap = {
+          vision: {
+            label: 'Vision',
+            title: 'Our Vision',
+            desc: 'We imagine a world where play and learning are one: premium toys that spark curiosity, grow essential skills, and make discovery joyful for every child.',
+            objectives: [
+              {icon:'ðŸ”­',title:'Curriculum-aligned',desc:'Design play experiences that map to learning goals.'},
+              {icon:'ðŸ§©',title:'Creative Problem Solving',desc:'Hands-on kits to build critical thinking.'},
+              {icon:'ðŸŒ',title:'Global Access',desc:'Expand reach to more learners worldwide.'}
+            ],
+            benefits:['Safety Certified','STEM Learning','Eco Friendly','Parent Approved'],
+            why: 'Our vision focuses on lasting impact â€” toys that teach, inspire, and stand the test of time, giving parents confidence in educational value.'
+          },
+          mission: {
+            label: 'Mission',
+            title: 'Our Mission',
+            desc: 'To bridge play and education by delivering thoughtfully designed toys and STEM kits that nurture problem solving and creative thinking across ages.',
+            objectives: [
+              {icon:'ðŸ› ï¸',title:'Hands-on Focus',desc:'Experience-driven learning through building and play.'},
+              {icon:'ðŸ’¸',title:'Accessible Pricing',desc:'High-quality products at approachable prices.'},
+              {icon:'ðŸšš',title:'Responsible Scale',desc:'Grow distribution with ethical practices.'}
+            ],
+            benefits:['Engaging Play','Measurable Outcomes','Durable Quality'],
+            why: 'We prioritize play that produces learning outcomes, helping children build skills parents value.'
+          },
+          values: {
+            label: 'Values',
+            title: 'Our Values',
+            desc: 'Quality, safety, and educational impact guide every choice we make â€” from materials to curriculum-aligned play experiences.',
+            objectives: [
+              {icon:'âœ…',title:'Safety First',desc:'Products tested and certified to safety standards.'},
+              {icon:'â™»ï¸',title:'Ethical Sourcing',desc:'Materials chosen for sustainability.'},
+              {icon:'ðŸ”§',title:'Built to Last',desc:'Designs that encourage longevity and repair.'}
+            ],
+            benefits:['Trust & Value','Lower Footprint','Family Friendly'],
+            why: 'Our values ensure every product is reliable, responsibly made, and provides long-term value for families.'
+          }
+        };
+
+        function openDrawer(key){
+          const data = contentMap[key];
+          if(!data) return;
+          document.getElementById('drawerLabel').textContent = data.label;
+          document.getElementById('drawerTitle').textContent = data.title;
+          document.getElementById('drawerDesc').textContent = data.desc;
+
+          const objRoot = document.getElementById('drawerObjectives'); objRoot.innerHTML='';
+          data.objectives.forEach(o=>{
+            const el = document.createElement('div'); el.className='objective-card';
+            el.innerHTML = `<div class="obj-icon">${o.icon}</div><div class="obj-body"><h6>${o.title}</h6><p>${o.desc}</p></div>`;
+            objRoot.appendChild(el);
+          });
+
+          const benRoot = document.getElementById('drawerBenefits'); benRoot.innerHTML='';
+          data.benefits.forEach(b=>{
+            const span = document.createElement('span'); span.className='benefit-badge'; span.textContent = b; benRoot.appendChild(span);
+          });
+
+          document.getElementById('drawerWhy').textContent = data.why;
+
+          backdrop.classList.add('open'); drawer.classList.add('open');
+          drawer.setAttribute('aria-hidden','false'); backdrop.setAttribute('aria-hidden','false');
+          document.body.style.overflow='hidden';
+          // focus management
+          setTimeout(()=>{ drawer.querySelector('.drawer-close').focus(); },420);
+        }
+
+        function closeDrawer(){
+          backdrop.classList.remove('open'); drawer.classList.remove('open');
+          drawer.setAttribute('aria-hidden','true'); backdrop.setAttribute('aria-hidden','true');
+          document.body.style.overflow='';
+        }
+
+        document.querySelectorAll('[data-drawer-target]').forEach(el=>{
+          el.addEventListener('click',(e)=>{ e.preventDefault(); const key = el.getAttribute('data-drawer-target'); openDrawer(key); });
+        });
+
+        backdrop.addEventListener('click', closeDrawer);
+        closeButtons.forEach(b=>b.addEventListener('click', closeDrawer));
+        document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeDrawer(); });
+
+        exploreBtn.addEventListener('click',(e)=>{
+          // Try to scroll to a products area on the same page, otherwise navigate to shop
+          const selectors = ['#products','#shopGrid','.featured-grid','.products','.products-section'];
+          let target=null; for(const s of selectors){ target=document.querySelector(s); if(target) break; }
+          if(target){ target.scrollIntoView({behavior:'smooth',block:'start'}); target.focus?.(); }
+          else { window.location.href='shop.html'; }
+        });
+      })();
+    </script>
+     <script src="script.js"></script>
+   </body>
+   </html>

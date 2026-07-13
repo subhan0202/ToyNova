@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | ToyNova</title>
+  <meta name="description" content="Join ToyNova and help shape the future of play with innovative products, creative teams, and inspiring opportunities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+  <div class="toast-container" id="toastContainer"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html" aria-label="ToyNova Home">
+        <img src="images/logo.png" alt="ToyNova Logo" class="logo-img">
+      </a>
+      <div class="nav-links">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="index.html?page=shop" data-page="shop">Shop</a>
+        <div class="nav-cat-dropdown">
+          <a href="index.html?page=categories" data-page="categories">Categories <i class="fas fa-chevron-down nav-caret"></i></a>
+          <div class="nav-cat-menu">
+            <a href="index.html?page=categories">Action Figures</a>
+            <a href="index.html?page=categories">Educational</a>
+            <a href="index.html?page=categories">Building Sets</a>
+            <a href="index.html?page=categories">STEM Kits</a>
+            <a href="index.html?page=categories">Board Games</a>
+            <a href="index.html?page=categories">Remote Control</a>
+          </div>
+        </div>
+        <a href="index.html?page=about" data-page="about">About Us</a>
+        <a href="contact.html" data-page="contact">Contact</a>
+        <a href="blog.html" data-page="blog">Blog</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-search">
+          <i class="fas fa-search"></i>
+          <input class="nav-search-input" type="text" placeholder="Search toys..." autocomplete="off">
+          <div class="search-dropdown" id="searchDropdown"></div>
+        </div>
+        <a class="nav-icon-btn" href="index.html?page=wishlist" aria-label="Wishlist"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCount">0</span></a>
+        <a class="nav-icon-btn" href="index.html?page=cart" aria-label="Cart"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCount">0</span></a>
+        <div class="nav-auth">
+          <a class="nav-login-btn" href="login.html">Login</a>
+          <a class="nav-signup-btn" href="signup.html">Sign Up</a>
+        </div>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-search">
+      <input type="text" placeholder="Search toys...">
+    </div>
+    <a href="index.html">Home</a>
+    <a href="index.html?page=shop">Shop</a>
+    <a href="index.html?page=categories">Categories</a>
+    <a href="index.html?page=about">About Us</a>
+    <a href="contact.html">Contact</a>
+    <a href="blog.html">Blog</a>
+    <div class="mobile-icons">
+      <a class="nav-icon-btn" href="index.html?page=wishlist"><i class="far fa-heart"></i><span class="nav-badge" id="wishlistCountMobile">0</span></a>
+      <a class="nav-icon-btn" href="index.html?page=cart"><i class="fas fa-shopping-cart"></i><span class="nav-badge" id="cartCountMobile">0</span></a>
+    </div>
+    <div class="mobile-auth">
+      <a class="nav-login-btn" href="login.html">Login</a>
+      <a class="nav-signup-btn" href="signup.html">Sign Up</a>
+    </div>
+  </div>
+
+  <main class="careers-page">
+    <section class="careers-hero" aria-labelledby="careers-title">
+      <div class="careers-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="container">
+        <div class="careers-hero-inner fade-in">
+          <div class="careers-badge">
+            <i class="fas fa-rocket"></i>
+            Careers at ToyNova
+          </div>
+          <h1 id="careers-title">Join the ToyNova Team</h1>
+          <p>Help us build the future of toys and create unforgettable experiences for children around the world.</p>
+          <div class="careers-meta">
+            <span class="meta-pill"><i class="fas fa-clock"></i> <span id="readingTime">6 min read</span></span>
+            <span class="meta-pill"><i class="fas fa-globe"></i> Global team</span>
+          </div>
+          <nav class="privacy-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Careers</span>
+          </nav>
+          <div class="career-hero-actions">
+            <a class="btn btn-primary" href="#positions">View Open Positions</a>
+            <a class="btn btn-secondary" href="#culture">Learn About Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="careers-section" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-heading fade-in">
+          <p class="section-label">Why Work With ToyNova</p>
+          <h2 id="why-title">A place where creativity, growth, and impact come together.</h2>
+        </div>
+        <div class="careers-grid careers-grid-3">
+          <article class="glass-card fade-in">
+            <div class="glass-card-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Career Growth</h3>
+            <p>Grow your skills through meaningful opportunities and a supportive leadership team.</p>
+          </article>
+          <article class="glass-card fade-in">
+            <div class="glass-card-icon"><i class="fas fa-laptop-house"></i></div>
+            <h3>Flexible Work Environment</h3>
+            <p>Balance focus, collaboration, and flexibility in a modern, hybrid-friendly setting.</p>
+          </article>
+          <article class="glass-card fade-in">
+            <div class="glass-card-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3>Learning & Development</h3>
+            <p>Unlock training programs, mentorship, and resources to sharpen your craft.</p>
+          </article>
+          <article class="glass-card fade-in">
+            <div class="glass-card-icon"><i class="fas fa-users"></i></div>
+            <h3>Friendly Team Culture</h3>
+            <p>Work alongside passionate people who value kindness, collaboration, and purpose.</p>
+          </article>
+          <article class="glass-card fade-in">
+            <div class="glass-card-icon"><i class="fas fa-lightbulb"></i></div>
+            <h3>Innovation First</h3>
+            <p>Bring bold ideas to life and help redefine what playful learning can look like.</p>
+          </article>
+          <article class="glass-card fade-in">
+            <div class="glass-card-icon"><i class="fas fa-trophy"></i></div>
+            <h3>Employee Recognition</h3>
+            <p>Your contributions are celebrated through meaningful recognition and rewards.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="careers-section" id="culture" aria-labelledby="culture-title">
+      <div class="container">
+        <div class="section-heading fade-in">
+          <p class="section-label">Company Culture</p>
+          <h2 id="culture-title">Life At ToyNova</h2>
+        </div>
+        <div class="careers-grid careers-grid-4">
+          <article class="culture-card fade-in">
+            <div class="culture-card-icon"><i class="fas fa-handshake"></i></div>
+            <h3>Team Collaboration</h3>
+            <p>We believe the best ideas come from thoughtful teamwork and shared curiosity.</p>
+          </article>
+          <article class="culture-card fade-in">
+            <div class="culture-card-icon"><i class="fas fa-palette"></i></div>
+            <h3>Creative Environment</h3>
+            <p>Inspiration lives in every corner, from design labs to product strategy rooms.</p>
+          </article>
+          <article class="culture-card fade-in">
+            <div class="culture-card-icon"><i class="fas fa-desktop"></i></div>
+            <h3>Modern Workspace</h3>
+            <p>Bright spaces, smart tools, and a future-ready setup keep us moving forward.</p>
+          </article>
+          <article class="culture-card fade-in">
+            <div class="culture-card-icon"><i class="fas fa-heart"></i></div>
+            <h3>Work-Life Balance</h3>
+            <p>We support healthy routines and sustainable momentum for every team member.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="careers-section" id="positions" aria-labelledby="positions-title">
+      <div class="container">
+        <div class="section-heading fade-in">
+          <p class="section-label">Open Positions</p>
+          <h2 id="positions-title">Explore current opportunities</h2>
+        </div>
+        <div class="careers-grid careers-grid-3">
+          <article class="job-card fade-in">
+            <div class="job-badge">Full Time</div>
+            <h3>Frontend Developer</h3>
+            <p><strong>Department:</strong> Engineering</p>
+            <p><strong>Type:</strong> Full Time</p>
+            <p><strong>Location:</strong> Remote / Lahore</p>
+            <p><strong>Experience:</strong> 2+ Years</p>
+            <button class="btn btn-secondary job-btn" type="button">Applications will open soon.</button>
+          </article>
+          <article class="job-card fade-in">
+            <div class="job-badge">Full Time</div>
+            <h3>UI/UX Designer</h3>
+            <p><strong>Department:</strong> Design</p>
+            <p><strong>Type:</strong> Full Time</p>
+            <p><strong>Location:</strong> Hybrid / Karachi</p>
+            <p><strong>Experience:</strong> 3+ Years</p>
+            <button class="btn btn-secondary job-btn" type="button">Applications will open soon.</button>
+          </article>
+          <article class="job-card fade-in">
+            <div class="job-badge">Part Time</div>
+            <h3>Digital Marketing Specialist</h3>
+            <p><strong>Department:</strong> Marketing</p>
+            <p><strong>Type:</strong> Part Time</p>
+            <p><strong>Location:</strong> Remote</p>
+            <p><strong>Experience:</strong> 1+ Years</p>
+            <button class="btn btn-secondary job-btn" type="button">Applications will open soon.</button>
+          </article>
+          <article class="job-card fade-in">
+            <div class="job-badge">Full Time</div>
+            <h3>Customer Support Executive</h3>
+            <p><strong>Department:</strong> Support</p>
+            <p><strong>Type:</strong> Full Time</p>
+            <p><strong>Location:</strong> On-site / Islamabad</p>
+            <p><strong>Experience:</strong> 1+ Years</p>
+            <button class="btn btn-secondary job-btn" type="button">Applications will open soon.</button>
+          </article>
+          <article class="job-card fade-in">
+            <div class="job-badge">Full Time</div>
+            <h3>Inventory Manager</h3>
+            <p><strong>Department:</strong> Operations</p>
+            <p><strong>Type:</strong> Full Time</p>
+            <p><strong>Location:</strong> On-site / Lahore</p>
+            <p><strong>Experience:</strong> 3+ Years</p>
+            <button class="btn btn-secondary job-btn" type="button">Applications will open soon.</button>
+          </article>
+          <article class="job-card fade-in">
+            <div class="job-badge">Part Time</div>
+            <h3>Content Writer</h3>
+            <p><strong>Department:</strong> Content</p>
+            <p><strong>Type:</strong> Part Time</p>
+            <p><strong>Location:</strong> Remote</p>
+            <p><strong>Experience:</strong> 1+ Years</p>
+            <button class="btn btn-secondary job-btn" type="button">Applications will open soon.</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="careers-section" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-heading fade-in">
+          <p class="section-label">Hiring Process</p>
+          <h2 id="process-title">A simple, thoughtful journey for every candidate.</h2>
+        </div>
+        <div class="timeline fade-in" aria-label="Hiring timeline">
+          <div class="timeline-step"><span>1</span><h3>Application Submitted</h3></div>
+          <div class="timeline-arrow"><i class="fas fa-arrow-down"></i></div>
+          <div class="timeline-step"><span>2</span><h3>Resume Review</h3></div>
+          <div class="timeline-arrow"><i class="fas fa-arrow-down"></i></div>
+          <div class="timeline-step"><span>3</span><h3>Interview</h3></div>
+          <div class="timeline-arrow"><i class="fas fa-arrow-down"></i></div>
+          <div class="timeline-step"><span>4</span><h3>Final Evaluation</h3></div>
+          <div class="timeline-arrow"><i class="fas fa-arrow-down"></i></div>
+          <div class="timeline-step"><span>5</span><h3>Welcome To ToyNova</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="careers-section" aria-labelledby="benefits-title">
+      <div class="container">
+        <div class="section-heading fade-in">
+          <p class="section-label">Employee Benefits</p>
+          <h2 id="benefits-title">Benefits designed to help you thrive.</h2>
+        </div>
+        <div class="careers-grid careers-grid-3">
+          <article class="benefit-card fade-in"><i class="fas fa-money-bill-wave"></i><h3>Competitive Salary</h3></article>
+          <article class="benefit-card fade-in"><i class="fas fa-calendar-alt"></i><h3>Paid Holidays</h3></article>
+          <article class="benefit-card fade-in"><i class="fas fa-chalkboard-teacher"></i><h3>Professional Training</h3></article>
+          <article class="benefit-card fade-in"><i class="fas fa-route"></i><h3>Career Development</h3></article>
+          <article class="benefit-card fade-in"><i class="fas fa-clock"></i><h3>Flexible Schedule</h3></article>
+          <article class="benefit-card fade-in"><i class="fas fa-smile"></i><h3>Friendly Environment</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="careers-section" aria-labelledby="values-title">
+      <div class="container">
+        <div class="section-heading fade-in">
+          <p class="section-label">Meet Our Values</p>
+          <h2 id="values-title">What guides everything we do.</h2>
+        </div>
+        <div class="careers-grid careers-grid-3">
+          <article class="value-card fade-in"><h3>Integrity</h3><p>We act with honesty, transparency, and accountability in every decision.</p></article>
+          <article class="value-card fade-in"><h3>Innovation</h3><p>We look beyond the ordinary and turn bold ideas into lasting experiences.</p></article>
+          <article class="value-card fade-in"><h3>Customer First</h3><p>We design for children, families, and the joy of discovery.</p></article>
+          <article class="value-card fade-in"><h3>Teamwork</h3><p>We grow stronger together through shared ownership and respect.</p></article>
+          <article class="value-card fade-in"><h3>Quality</h3><p>Every product, process, and experience should reflect excellence.</p></article>
+          <article class="value-card fade-in"><h3>Trust</h3><p>We earn confidence through consistency, care, and dependable actions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="careers-section" aria-labelledby="resume-title">
+      <div class="container">
+        <div class="section-heading fade-in">
+          <p class="section-label">Send Your Resume</p>
+          <h2 id="resume-title">Share your story with ToyNova.</h2>
+        </div>
+        <div class="resume-shell fade-in">
+          <form class="resume-form" id="resumeForm" novalidate>
+            <p class="support-note" style="margin-top:0; margin-bottom:18px;">All fields below are required to submit your application.</p>
+            <div class="form-grid">
+              <label>
+                <span>Full Name *</span>
+                <input type="text" name="name" placeholder="Your full name" required aria-required="true">
+              </label>
+              <label>
+                <span>Email *</span>
+                <input type="email" name="email" placeholder="you@example.com" required aria-required="true">
+              </label>
+              <label>
+                <span>Phone Number *</span>
+                <input type="tel" name="phone" placeholder="03XXXXXXXXX" required aria-required="true">
+              </label>
+              <label>
+                <span>Position Applying For *</span>
+                <input type="text" name="position" placeholder="e.g. Frontend Developer" required aria-required="true">
+              </label>
+            </div>
+            <label>
+              <span>Cover Letter *</span>
+              <textarea name="coverLetter" rows="5" placeholder="Tell us why you want to join ToyNova." required aria-required="true"></textarea>
+            </label>
+            <label>
+              <span>Resume Upload *</span>
+              <input type="file" name="resume" accept=".pdf,.doc,.docx" required aria-required="true">
+            </label>
+            <div class="resume-actions">
+              <button class="btn btn-primary" type="submit">Submit Application</button>
+              <button class="btn btn-secondary" type="reset">Reset Form</button>
+            </div>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="careers-section" aria-labelledby="help-title">
+      <div class="container">
+        <div class="support-card fade-in">
+          <div class="support-card-body">
+            <p class="section-label">Need Help?</p>
+            <h2 id="help-title">Our HR team is ready to support you.</h2>
+            <p>Email us or reach out directly for questions about opportunities, documents, or hiring next steps.</p>
+            <ul class="contact-list">
+              <li><i class="fas fa-envelope"></i><span>aptechsubhii@gmail.com</span></li>
+              <li><i class="fas fa-phone"></i><span>03182963907</span></li>
+            </ul>
+            <div class="privacy-actions">
+              <a class="btn btn-primary" href="contact.html">Contact Us</a>
+              <a class="btn btn-secondary" href="mailto:aptechsubhii@gmail.com">Send Email</a>
+              <a class="btn btn-secondary" href="tel:+923182963907">Call Now</a>
+              <a class="btn btn-secondary" href="https://wa.me/923182963907" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+            <p class="support-note">HR Team Usually Replies Within 24 Hours</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="careers-section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="careers-cta fade-in">
+          <p class="section-label">Join Us</p>
+          <h2 id="cta-title">Ready To Build The Future With Us?</h2>
+          <p>Bring your creativity, curiosity, and ambition to ToyNova and help children discover wonder every day.</p>
+          <div class="career-hero-actions">
+            <a class="btn btn-primary" href="#positions">Apply Now</a>
+            <a class="btn btn-secondary" href="shop.html">Explore Products</a>
+            <a class="btn btn-secondary" href="index.html">Return Home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo footer-logo">
+            <img src="images/logo.png" alt="ToyNova Logo" width="48" height="48">
+          </div>
+          <p>Discover innovative toys for young minds. We bring you the best educational, creative, and fun toys from premier brands worldwide.</p>
+          <div class="footer-social">
+            <a href="javascript:void(0)" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="javascript:void(0)" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="javascript:void(0)" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="javascript:void(0)" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="index.html?page=shop">Featured Toys</a>
+          <a href="index.html?page=categories">Categories</a>
+          <a href="javascript:void(0)">New Arrivals</a>
+          <a href="javascript:void(0)">Best Sellers</a>
+          <a href="javascript:void(0)">Deals & Offers</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="index.html?page=about">About Us</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+          <a href="careers.html">Careers</a>
+          <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="help-center.html">Help Center</a>
+          <a href="shipping.html">Shipping Info</a>
+          <a href="returns-refunds.html">Returns & Refunds</a>
+          <a href="careers.html">Careers</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ToyNova. All rights reserved.</p>
+        <p>Designed with <i class="fas fa-heart footer-heart"></i> for young innovators</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+  <script src="script.js"></script>
+  <script src="careers.js"></script>
+</body>
+</html>
